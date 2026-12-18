@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>婚前该聊的那些事 · 我爱有缘</title>
+<meta name="description" content="45 道题，测出你的婚恋观类型；邀请 TA 一起测，看看你们在钱、房子、家庭、孩子上哪里合拍、哪里需要聊聊。">
+<meta property="og:title" content="婚前该聊的那些事 · 你是哪种婚恋观？">
+<meta property="og:description" content="8 个维度，8 种婚恋观，两个人一起测，看清该聊的事。">
+<link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#0e1513);--ink:light-dark(#1b2420,#e9efeb);--mute:light-dark(#5f6b66,#9fb0a8);--card:light-dark(#fff,#16211d);--line:light-dark(#e6e0d6,#24322d);--g:#12352d;--g2:#1d5446;--red:#cf3b26;--ok:#2f8a5b;--mid:#c98a1b;--bad:#cf3b26}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+a{color:inherit}
+.hide{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{background:var(--g);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 18px}
+header.top a{color:#cfe6dc;text-decoration:none;font-size:15px}
+header.top b{font-size:17px;letter-spacing:.04em}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;text-align:center}
+.btn.g{background:var(--g)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+/* intro */
+.hero{background:var(--g);color:#fff;padding:40px 0 64px;text-align:center}
+.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;font-size:26px;line-height:1.05;transform:rotate(-4deg);box-shadow:inset 0 0 0 4px var(--red),inset 0 0 0 7px #fff}
+.hero h1{font-size:clamp(34px,8vw,54px);margin:18px 0 4px;line-height:1.25}
+.hero .sub{color:#cfe6dc;margin:0 0 20px;font-size:18px}
+.invite{background:#fff3e8;color:#7a3b12;border-radius:14px;padding:12px 16px;margin:0 auto 18px;max-width:520px;font-weight:700}
+.facts{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#cfe6dc;font-size:15px;margin:18px 0 0}
+.facts b{color:#fff;font-size:20px;display:block}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:-36px auto 0;position:relative}
+.c3{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.c3 b{display:block;font-size:17px;margin-bottom:4px}
+.c3 p{margin:0;color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:14px}
+/* quiz */
+#quiz{padding:24px 0 60px}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin:10px 0 18px}
+.qtext{font-size:clamp(21px,5vw,26px);font-weight:700;line-height:1.55;margin:0 0 22px;min-height:3em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;text-align:left;cursor:pointer;transition:border-color .15s,transform .1s}
+.opt:hover{border-color:var(--g2)}
+.opt.on{border-color:var(--red);background:light-dark(#fff1ee,#2a1714)}
+.qnav{display:flex;justify-content:space-between;margin-top:20px}
+.qnav button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;padding:8px 0}
+/* result */
+#result{padding-bottom:60px}
+.rhead{background:var(--g);color:#fff;padding:30px 0 40px}
+.rhead .row{display:flex;gap:18px;align-items:center}
+.rhead small{color:#a9cbbe;font-size:15px}
+.rhead h2{font-size:clamp(34px,8vw,50px);margin:2px 0 4px;line-height:1.2}
+.rhead p{margin:0;color:#e3efe9;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--g2);color:#fff;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+.sec{margin-top:26px}
+.sec h3{font-size:22px;margin:0 0 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.radar{display:block;width:100%;max-width:440px;margin:0 auto}
+.bars .b{display:grid;grid-template-columns:92px 1fr 92px;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.bars .b span:last-child{text-align:right}
+.bars .t{height:10px;border-radius:6px;background:var(--line);position:relative}
+.bars .t i{position:absolute;top:-3px;width:16px;height:16px;border-radius:50%;background:var(--red);transform:translateX(-50%)}
+.bars .t em{position:absolute;top:-3px;width:16px;height:16px;border-radius:50%;background:var(--g2);transform:translateX(-50%);box-shadow:0 0 0 2px var(--card)}
+.top3{display:flex;flex-wrap:wrap;gap:8px}
+.top3 span{background:light-dark(#fff1ee,#2a1714);color:var(--red);border-radius:10px;padding:6px 12px;font-weight:700}
+.dcard{background:light-dark(#fffdf7,#1a2420);border:1px dashed light-dark(#d8ccb2,#3a4a43);border-radius:14px;padding:14px 16px;margin:10px 0;font-size:17px}
+.dcard small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.stat{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border-bottom:0}
+.tag{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;color:#fff}
+.tag.ok{background:var(--ok)}.tag.mid{background:var(--mid)}.tag.bad{background:var(--bad)}
+.stat p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.score{font-size:64px;font-weight:900;line-height:1}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item .pic{background:linear-gradient(160deg,#e9f2ee,#d4e6dd);height:150px;display:flex;align-items:center;justify-content:center}
+.item .pic svg{height:130px;width:auto}
+.item .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item .k{font-size:12px;font-weight:700;color:var(--red)}
+.item b{font-size:16px}
+.item p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.item .go{margin-top:8px;align-self:flex-start;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;background:var(--g);color:#fff;text-decoration:none;cursor:pointer}
+.item .go.on{background:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.share{background:light-dark(#fff3e8,#2a1d12);border-radius:18px;padding:18px}
+.share b{font-size:18px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 18px 40px;line-height:1.8}
+#pmodal{position:fixed;inset:0;background:rgba(6,18,15,.8);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.pbox{max-width:420px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pbox img{width:100%;max-height:72vh;object-fit:contain;border-radius:14px;background:#12352d;min-height:200px}
+.pbox p{color:#cfe6dc;margin:0}
+.pbox .row{display:flex;gap:10px}
+.pbox .row button{background:#fff;color:#12352d;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#12352d;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:60}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/">← 我爱有</a><b class="serif">我爱有缘</b></div></header>
+
+<section id="intro">
+  <div class="hero"><div class="wrap">
+    <div class="seal serif"><span>有</span><span>缘</span></div>
+    <h1 class="serif">婚前该聊的那些事</h1>
+    <p class="sub">钱、房子、父母、孩子……这些话题，<br>测一测，再和 TA 好好聊聊</p>
+    <div class="invite hide" id="inviteBanner">💌 TA 邀请你一起测！测完就能看到你们的契合报告</div>
+    <button class="btn" id="startBtn">开始测试</button>
+    <div class="facts"><span><b>45</b>道题</span><span><b>8</b>个维度</span><span><b>8</b>种婚恋观</span><span><b>6</b>分钟</span></div>
+  </div></div>
+  <div class="wrap">
+    <div class="cards3">
+      <div class="c3"><b>🧭 单身也能测</b><p>看清自己最在意什么，将来遇到 TA，知道先聊哪几件事。</p></div>
+      <div class="c3"><b>💞 两个人一起测</b><p>测完把链接发给 TA，对方测完，你们就能看到同一份契合报告。</p></div>
+      <div class="c3"><b>🃏 对话卡</b><p>哪里需要聊聊，就给你们几张开口的问题卡，不评判谁对谁错。</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">本测试不收集任何个人信息，结果只保存在你的浏览器和分享链接里。测试仅供娱乐和自我了解，不是心理诊断。</p>
+  </div>
+</section>
+
+<section id="quiz" class="hide"><div class="wrap">
+  <div class="prog"><i id="bar"></i></div>
+  <div class="qmeta"><span id="qdim"></span><span id="qnum"></span></div>
+  <p class="qtext serif" id="qtext"></p>
+  <div class="opts" id="opts"></div>
+  <div class="qnav"><button id="back">← 上一题</button><button id="restart1">重新开始</button></div>
+</div></section>
+
+<section id="result" class="hide">
+  <div class="rhead"><div class="wrap">
+    <div class="row"><div class="seal serif" id="rseal"></div><div><small id="rkicker">我的婚恋观是</small><h2 class="serif" id="rname"></h2></div></div>
+    <p id="rline" style="margin-top:12px"></p>
+    <div class="chips" id="rchips"></div>
+  </div></div>
+  <div class="wrap">
+    <div id="coupleBlock" class="hide"></div>
+    <div id="soloBlock"></div>
+    <div class="sec share" id="shareBox"></div>
+    <div class="sec"><h3>为你推荐</h3><div class="shop" id="rshop"></div><p class="note">书籍链接目前跳到京东搜索页。</p></div>
+    <div class="acts"><button class="btn g" id="poster">生成分享海报</button><button class="btn ghost" id="restart2">重新测试</button></div>
+  </div>
+</section>
+
+<footer>我爱有 woai.you · 婚前该聊的那些事<br>测试结果仅供娱乐和自我了解，不代表两个人“合不合适”。<br>如果关系中存在暴力或控制，请向信任的人或专业机构求助。</footer>
+
+<div id="pmodal" class="hide" role="dialog" aria-label="分享海报"><div class="pbox"><p>长按图片保存，或发送给朋友</p><img id="pimg" alt="分享海报"><div class="row"><a class="btn" id="pdl" download="我爱有缘海报.png" style="padding:10px 22px;font-size:15px">下载海报</a><button id="pclose">关闭</button></div></div></div>
+
+<script>/* qrcode-generator 1.4.4 (c) Kazuhiko Arase, MIT license */
+/*QRLIB*/
+</script>
+<script>
+const SITE='https://woai.you/yuan/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 维度：名称、A端、B端、雷达短名、合拍阈值、需聊阈值、差距大时的解读、权重 */
+const DIMS=[
+['钱怎么管','共同管理','各自独立','共同理财',5,11,'你们对“钱是两个人的还是各自的”想法不同，越早定好规则越省心。',1.2],
+['房子与礼数','按传统办','一切从简','传统礼数',5,11,'礼数和婚房往往牵动两个家庭，先在你们俩之间达成一致，再去和父母沟通。',1],
+['小家与大家','大家庭一体','小家庭优先','大家一体',5,11,'和父母的距离感不同，是婚后最常见的摩擦来源之一，值得提前聊。',1.2],
+['孩子','想要、尽早','不急或不要','想要孩子',4,9,'要不要孩子、什么时候要，很难靠妥协解决，最好在决定结婚前就坦诚聊清楚。',1.5],
+['分工','平均分担','各有所长','平均分担',6,14,'分工方式不同不一定是问题，关键是两个人都觉得公平。',0.8],
+['吵架时','马上说开','先冷静再谈','马上说开',6,14,'一个想马上说开、一个想先冷静，提前约定好“暂停信号”就能少很多误会。',0.8],
+['亲密与空间','形影不离','保留空间','形影不离',5,11,'对亲密和独处的需要不同，容易一个觉得被冷落、一个觉得被管着。',1],
+['生活去向','安稳扎根','闯荡变化','安稳扎根',5,11,'对未来的方向不同，几年后可能会面临要不要换城市、换工作的选择。',1]];
+
+/* 题目：维度序号、题目、同意时偏向 A(1) 或 B(-1) */
+const Q=[
+[0,'结婚后，两个人的工资最好放进同一个账户。',1],
+[0,'每个人都应该有一笔不用向对方解释的“私房钱”。',-1],
+[0,'买一件超过一个月工资的东西，应该先和伴侣商量。',1],
+[0,'婚前各自的存款和房产，婚后也应该分清楚。',-1],
+[0,'家里的钱由一个人统一打理，比两个人各管各的更省心。',1],
+[1,'彩礼和嫁妆是对双方家庭的尊重，该有的礼数不能少。',1],
+[1,'婚礼办得简单一点，把钱留着过日子更实在。',-1],
+[1,'结婚前最好能有一套自己的房子。',1],
+[1,'租房结婚也完全可以，房子以后再说。',-1],
+[1,'双方父母对婚礼怎么办的意见，应该认真考虑。',1],
+[2,'结婚以后，小家庭的事应该由两个人自己做主。',-1],
+[2,'和父母住得近一点，互相有照应，是件好事。',1],
+[2,'将来有了孩子，请父母帮忙带是很自然的事。',1],
+[2,'过年回谁家，轮流来或者各回各家都可以。',-1],
+[2,'伴侣和我父母意见不合时，我会先站在伴侣这边。',-1],
+[3,'有孩子的家庭才算完整。',1],
+[3,'两个人过一辈子不要孩子，也可以很幸福。',-1],
+[3,'如果要孩子，越早越好，趁年轻精力足。',1],
+[3,'先把事业和生活稳定下来，再考虑孩子也不迟。',-1],
+[3,'我愿意为了孩子，在工作或生活上做出比较大的让步。',1],
+[4,'家务应该两个人差不多平均分担。',1],
+[4,'谁更擅长、谁更有空，谁就多做一点，不必算得太清楚。',-1],
+[4,'双方的事业同样重要，谁也不该总是为对方牺牲。',1],
+[4,'一方主外、一方主内，只要两人都同意，也是很好的安排。',-1],
+[4,'照顾孩子和老人的责任，应该两个人一起扛。',1],
+[5,'有了矛盾最好当天说开，不要过夜。',1],
+[5,'吵架时我需要先一个人冷静一会儿，再回来谈。',-1],
+[5,'我更希望对方直接说出不满，而不是让我去猜。',1],
+[5,'有些小事说多了反而伤感情，不如让它过去。',-1],
+[5,'吵完架谁先低头不重要，重要的是尽快和好。',1],
+[6,'两个人在一起，大部分空闲时间都应该一起过。',1],
+[6,'即使结婚了，每个人也需要一些完全属于自己的时间。',-1],
+[6,'伴侣之间的手机应该可以随时互相看。',1],
+[6,'和自己的朋友单独出去玩，不需要每次都报备。',-1],
+[6,'我希望每天都能和伴侣分享生活里的小事。',1],
+[7,'找一个城市扎根，比到处闯荡更让人安心。',1],
+[7,'为了更好的机会，我愿意和伴侣一起换城市，甚至出国。',-1],
+[7,'对成了家的人来说，稳定的工作比高风险高回报的机会更合适。',1],
+[7,'人生就该多尝试，结婚不代表要停下来。',-1],
+[7,'我希望将来离老家和父母不太远。',1]];
+const LIK=[['非常同意',2],['同意',1],['说不清',0],['不同意',-1],['非常不同意',-2]];
+
+/* 爱的方式 */
+const LLN=['肯定的言词','精心的时刻','接受礼物','服务的行动','身体的接触'];
+const LLTIP=['真诚的夸奖和一句“我爱你”，对 TA 来说比什么都重要。','放下手机、专心陪伴，是 TA 最能感受到的爱。','一份花了心思的小礼物，会让 TA 记很久。','默默替 TA 分担一件麻烦事，胜过千言万语。','牵手、拥抱这些小小的亲近，最能让 TA 安心。'];
+const LLGIFT=[['手写信纸套装','写一封信，比礼物更打动 TA'],['双人短途旅行','留出一整天，只陪 TA'],['刻字纪念饰品','有纪念意义的小物'],['实用家居好物','替 TA 省事的好帮手'],['柔软家居服','舒服、温暖、想抱一抱']];
+const LQ=[
+['你过生日时，最让你开心的是……',['一封认真写的长信','TA 请一天假，专门陪你','一份花了心思挑的礼物','TA 把你最近头疼的事都办妥了','一个长长的拥抱']],
+['你累了一天回到家，最希望 TA……',['说一句“今天辛苦了，我为你骄傲”','放下手机，陪你好好聊一会儿','给你带回爱吃的小零食','已经把饭做好、家里收拾好','给你揉揉肩膀']],
+['吵架后和好，最能打动你的是……',['认真说出“对不起，我很在乎你”','一起出去走走，好好聊聊','一个小小的和好礼物','默默替你把事情做了','牵起你的手']],
+['分开一周，你最想念的是……',['每天的甜言蜜语','一起吃饭散步的时光','收到 TA 寄来的惊喜包裹','TA 平时替你分担的那些琐事','能抱一抱 TA']],
+['你最容易觉得“TA 没那么在乎我”，是因为……',['TA 很久没夸过你、没说过爱','TA 总在忙，没时间陪你','纪念日 TA 什么都没准备','你需要帮忙时 TA 不在','TA 很少主动牵你、抱你']]];
+
+/* 8 种婚恋观：名称、印章、组合、一句话、描述、优势、留意、相处更顺 */
+const T=[
+['烟火守家人','烟火','传统 · 紧密 · 安稳','一日三餐，阖家团圆，就是最好的日子。','你看重家的完整和日子的踏实，愿意把礼数做足、把两边的家都照顾好，也喜欢两个人形影不离。','可靠、顾家、有担当，是让人安心的伴侣。','容易把“我们家一直这样”当成唯一答案，记得多听听 TA 的新想法。',[4,2]],
+['同舟开拓者','同舟','传统 · 紧密 · 闯荡','一家人拧成一股绳，一起去打拼。','你重视家庭和传统，但不甘于原地踏步，希望和伴侣并肩奋斗，把日子越过越好。','有冲劲、讲情义，遇到困难愿意和 TA 一起扛。','打拼时别忘了停下来看看对方累不累。',[5,0]],
+['稳舵掌家人','掌家','传统 · 独立 · 安稳','各司其职，把日子过得稳稳当当。','你尊重传统、追求安稳，也认为夫妻各有分工、各有空间，彼此信任就不必时时黏在一起。','有条理、有分寸，家里的大事小事都能安排妥当。','分工清楚之外，也要留一些只属于两个人的温柔时刻。',[6,0]],
+['远行顾家人','远行','传统 · 独立 · 闯荡','心系着家，脚步在远方。','你看重家庭的根，也愿意为了机会走得更远；你相信爱可以靠信任维系，不必天天守在一起。','有担当、有闯劲，能为家人的将来做长远打算。','距离和忙碌会让 TA 不安，记得常常让 TA 知道你在想着这个家。',[7,1]],
+['小家经营者','小家','新派 · 紧密 · 安稳','两个人的小日子，要用心经营。','你希望婚礼从简、小家自主，把心思花在两个人的日常上：一起做饭、一起布置家、一起过周末。','细心、体贴，有把平凡日子过出仪式感的本事。','小家很重要，和双方父母的关系也需要用心照顾。',[0,6]],
+['双人冒险家','冒险','新派 · 紧密 · 闯荡','和喜欢的人，一起去看世界。','你不在乎形式和老规矩，只想和 TA 一起去更大的地方、尝试更多可能，人生最好是一场双人旅行。','热情、好奇、乐观，能让关系一直保持新鲜。','冒险之外也要商量好现实问题，比如钱、房子和将来的孩子。',[1,7]],
+['灵魂室友','室友','新派 · 独立 · 安稳','亲密有间，各自精彩，彼此依靠。','你相信好的婚姻是两个完整的人在一起：有共同的家，也各自保留爱好、朋友和独处的时间。','成熟、尊重边界，不给对方压力。','给彼此空间的同时，别让 TA 觉得被冷落，在意要说出来。',[2,4]],
+['自由同行者','同行','新派 · 独立 · 闯荡','各自飞翔，又始终同路。','你希望婚姻不束缚彼此的成长，两个人都可以追求自己的事业和梦想，同时坚定地站在对方身边。','独立、开放，是对方追梦路上最好的支持者。','太独立有时会显得疏远，重要的决定记得一起做。',[5,3]]];
+
+/* 对话卡：维度、问题、是否通用 */
+const CARDS=[
+[0,'如果我们一个月多出一笔钱，你想怎么用？',0],[0,'多大金额的花销，你希望我们先商量再买？',0],[0,'双方父母需要经济支持时，我们怎么商量出多少？',1],
+[1,'你心里理想的婚礼是什么样子？大概想花多少钱？',1],[1,'彩礼和嫁妆，你家和我家分别怎么想？我们俩又怎么想？',0],[1,'先买房再结婚，还是先结婚再一起攒钱买房？',0],
+[2,'如果双方父母的意见和我们不一样，我们听谁的？',0],[2,'过年过节，你希望怎么安排两边的家？',1],[2,'将来要不要和父母同住，或者住得近一点？',0],
+[3,'你想要孩子吗？大概什么时候、想要几个？',1],[3,'如果有了孩子，主要由谁来带？要不要请老人帮忙？',0],[3,'如果我们在要不要孩子这件事上想法不一样，你觉得该怎么办？',0],
+[4,'列一下家里的家务，你最愿意做哪几样，最不想做哪几样？',1],[4,'如果有一方需要为家庭放慢事业，我们怎么决定？',0],[4,'将来照顾双方的老人，我们怎么分工？',0],
+[5,'我们吵架时，你最希望我怎么做？最怕我怎么做？',1],[5,'你需要冷静的时候，怎么告诉我，我才不会觉得被冷落？',0],[5,'有没有一件小事，你一直介意却没说出口？',0],
+[6,'一周里，你希望有多少时间是我们俩一起过的？',1],[6,'手机、密码、社交账号，哪些可以分享，哪些属于个人？',0],[6,'你最喜欢我用什么方式表达爱？',1],
+[7,'五年后，你希望我们住在哪个城市，过着什么样的生活？',1],[7,'如果有一个好机会要去外地，我们怎么决定去不去？',0],[7,'你理想中的“安稳日子”是什么样的？',0]];
+
+const BOOKS=[['《幸福的婚姻》','约翰·戈特曼 著','长期追踪夫妻关系的研究，总结出让婚姻长久的七个法则。'],['《爱的五种语言》','盖瑞·查普曼 著','了解你和 TA 接收爱的方式，本测试“爱的方式”就借鉴于此。'],['《亲密关系》','罗兰·米勒 著','关系科学的经典读物：吸引、沟通、冲突与修复。']];
+
+/* ===== 编码 ===== */
+const encS=s=>s.map(x=>String.fromCharCode(97+x+10)).join('');
+function enc(st){return encS(st.s)+st.l}
+function dec(c){if(!c||!/^[a-u]{8}[0-4]$/.test(c))return null;return{s:[...c.slice(0,8)].map(ch=>ch.charCodeAt(0)-97-10),l:+c[8]}}
+const typeIdx=s=>((s[1]+s[2]>=0)?0:4)+((s[0]+s[6]>=0)?0:2)+((s[7]>=0)?0:1);
+
+/* ===== 状态 ===== */
+const N=Q.length+LQ.length;
+let ans=new Array(N).fill(null),cur=0,inviter=null,llOrder=LQ.map(()=>shuffle([0,1,2,3,4]));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function save(){try{localStorage.setItem('yuan_state',JSON.stringify({ans,cur,inviter}))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem('yuan_state')||'null');if(v&&v.ans&&v.ans.length===N){ans=v.ans;cur=v.cur||0;if(!inviter)inviter=v.inviter||null}}catch(e){}}
+function compute(){const s=new Array(8).fill(0);Q.forEach((q,i)=>{if(ans[i]!=null)s[q[0]]+=q[2]*ans[i]});const cnt=[0,0,0,0,0];LQ.forEach((_,j)=>{const v=ans[Q.length+j];if(v!=null)cnt[v]++});let l=0;cnt.forEach((c,i)=>{if(c>cnt[l])l=i});return{s,l}}
+
+/* ===== 页面切换 ===== */
+function show(id){['intro','quiz','result'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+function start(){if(ans.every(a=>a==null))cur=0;show('quiz');renderQ()}
+function renderQ(){
+ const i=cur;$('bar').style.width=(i/N*100)+'%';$('qnum').textContent=(i+1)+' / '+N;
+ let html='';
+ if(i<Q.length){const q=Q[i];$('qdim').textContent=DIMS[q[0]][0];$('qtext').textContent=q[1];
+  html=LIK.map(([t,v])=>`<button class="opt${ans[i]===v?' on':''}" data-v="${v}">${t}</button>`).join('')}
+ else{const j=i-Q.length,lq=LQ[j];$('qdim').textContent='爱的方式';$('qtext').textContent=lq[0];
+  html=llOrder[j].map(k=>`<button class="opt${ans[i]===k?' on':''}" data-v="${k}">${esc(lq[1][k])}</button>`).join('')}
+ $('opts').innerHTML=html;$('back').style.visibility=i?'visible':'hidden';
+ $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.v;save();
+  b.classList.add('on');setTimeout(()=>{if(cur<N-1){cur++;save();renderQ()}else finish()},160)})}
+$('back').onclick=()=>{if(cur>0){cur--;save();renderQ()}};
+function reset(){ans=new Array(N).fill(null);cur=0;inviter=null;save();location.hash='';show('intro');$('inviteBanner').classList.add('hide')}
+$('restart1').onclick=()=>{if(confirm('确定要重新开始吗？'))reset()};
+$('restart2').onclick=reset;
+$('startBtn').onclick=start;
+function finish(){const me=compute(),c=enc(me);
+ try{localStorage.setItem('yuan_me',c)}catch(e){}
+ if(inviter&&dec(inviter))location.hash='c='+inviter+'.'+c;else location.hash='r='+c;
+ route()}
+
+/* ===== 雷达 ===== */
+function radarSVG(sets,size){const n=8,R=size*.3,cx=size/2,cy=size/2;const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ let g='';for(let k=1;k<=4;k++){g+=`<polygon points="${[...Array(n)].map((_,i)=>pt(i,R*k/4).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-opacity="${k===2?.3:.12}" ${k===2?'stroke-dasharray="4 4"':''}/>`}
+ for(let i=0;i<n;i++){const[x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="currentColor" stroke-opacity=".12"/>`;const[lx,ly]=pt(i,R+30);g+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="currentColor">${DIMS[i][3]}</text>`}
+ sets.forEach(([s,col])=>{const ps=s.map((v,i)=>pt(i,R*Math.max(.08,(v+10)/20)));g+=`<polygon points="${ps.map(p=>p.join(',')).join(' ')}" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="2.5"/>`;ps.forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="4" fill="${col}"/>`)});
+ return `<svg class="radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="八个维度的雷达图">${g}</svg>`}
+
+/* ===== 结果 ===== */
+function top3(s){return s.map((v,i)=>[Math.abs(v),i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1])}
+function sealHTML(t){return `<span>${t[0]}</span><span>${t[1]}</span>`}
+function lean(v,d){if(Math.abs(v)<=2)return '两边都可以';return (v>0?d[1]:d[2])+(Math.abs(v)>=7?'（很明确）':'')}
+function barsHTML(a,b){return '<div class="bars">'+DIMS.map((d,i)=>`<div class="b"><span>${d[1]}</span><span class="t">${b?`<em style="left:${(10-b[i])/20*100}%"></em>`:''}<i style="left:${(10-a[i])/20*100}%"></i></span><span>${d[2]}</span></div>`).join('')+'</div>'}
+function cardHTML(c){return `<div class="dcard"><small>${DIMS[c[0]][0]}</small>${esc(c[1])}</div>`}
+function status(i,diff){const d=DIMS[i];return diff<=d[4]?['ok','很合拍']:diff>=d[5]?['bad','需要聊聊']:['mid','可以互补']}
+function compat(a,b){let w=0,t=0;a.forEach((v,i)=>{const diff=Math.abs(v-b[i]);t+=DIMS[i][7]*Math.max(20,100-diff*4.2);w+=DIMS[i][7]});return Math.round(t/w)}
+function compatLabel(p){return p>=85?'默契十足':p>=72?'大体合拍':p>=58?'有几件事要好好聊':'差异不小，更要多聊'}
+
+function renderSolo(me,isInvitee){const k=typeIdx(me.s),t=T[k];
+ $('rkicker').textContent='我的婚恋观是';$('rseal').innerHTML=sealHTML(t[1]);$('rname').textContent=t[0];$('rname').style.fontSize='';$('rline').textContent=t[3];
+ $('rchips').innerHTML=t[2].split(' · ').map(x=>`<span class="chip">${x}</span>`).join('')+`<span class="chip">爱的方式：${LLN[me.l]}</span>`;
+ $('coupleBlock').classList.add('hide');
+ const tp=top3(me.s);
+ $('soloBlock').innerHTML=`
+ <div class="sec"><h3>你是这样的人</h3><div class="panel"><p style="margin-top:0">${t[4]}</p><div class="two"><div><b>✨ 你的优势</b><p style="margin:4px 0 0">${t[5]}</p></div><div><b>💡 需要留意</b><p style="margin:4px 0 0">${t[6]}</p></div></div><p class="note" style="margin-bottom:0">和你相处更顺的类型：${t[7].map(x=>T[x][0]).join('、')}</p></div></div>
+ <div class="sec"><h3>你的婚恋观雷达</h3><div class="panel" style="color:var(--g2)">${radarSVG([[me.s,'#cf3b26']],440)}<div style="color:var(--ink)">${barsHTML(me.s)}</div></div></div>
+ <div class="sec"><h3>你最在意的 3 件事</h3><div class="panel"><div class="top3">${tp.map(i=>`<span>${DIMS[i][0]}：${lean(me.s[i],DIMS[i])}</span>`).join('')}</div><p class="note" style="margin-bottom:0">这几件事你的态度最鲜明，将来遇到 TA，最好先聊这几件。</p></div></div>
+ <div class="sec"><h3>你接收爱的方式：${LLN[me.l]}</h3><div class="panel"><p style="margin:0">${LLTIP[me.l]}</p><p class="note" style="margin-bottom:0">把这一条转给 TA，比暗示一百次都管用。</p></div></div>
+ <div class="sec"><h3>先从这几张对话卡聊起</h3>${tp.map(i=>CARDS.find(c=>c[0]===i&&c[2])||CARDS.find(c=>c[0]===i)).map(cardHTML).join('')}</div>`;
+ const code=enc(me),inv=SITE+'#i='+code;
+ $('shareBox').innerHTML=`<b>💌 邀请 TA 一起测</b><p style="margin:6px 0 10px">把下面的链接发给你的伴侣、暧昧对象或好朋友。TA 测完后，你们会看到同一份契合报告。</p><div class="acts" style="margin-top:0"><button class="btn" id="copyInv">复制邀请链接</button></div><p class="note" style="margin-bottom:0">链接里只包含你在 8 个维度上的总体倾向，不包含每道题的答案。</p>`;
+ $('copyInv').onclick=()=>copy('我刚测了《婚前该聊的那些事》，我是「'+t[0]+'」。你也来测测，看看我们哪里合拍、哪里需要聊聊：'+inv,'邀请链接已复制，去发给 TA 吧');
+ renderShop(me.l,null);posterData={mode:'solo',me}}
+
+function renderCouple(a,b){const ka=typeIdx(a.s),kb=typeIdx(b.s),p=compat(a.s,b.s);
+ $('rkicker').textContent='我们的契合报告';$('rseal').innerHTML=sealHTML('有缘');$('rname').innerHTML='<span style="white-space:nowrap">'+esc(T[ka][0])+' ×</span> <span style="white-space:nowrap">'+esc(T[kb][0])+'</span>';$('rname').style.fontSize='clamp(28px,6.5vw,40px)';$('rline').textContent='契合度 '+p+'% · '+compatLabel(p);
+ $('rchips').innerHTML=`<span class="chip" style="background:#cf3b26">邀请人：${T[ka][0]}</span><span class="chip">受邀人：${T[kb][0]}</span>`;
+ const st=DIMS.map((d,i)=>{const diff=Math.abs(a.s[i]-b.s[i]);return[i,diff,status(i,diff)]});
+ const talk=st.filter(x=>x[2][0]==='bad').sort((x,y)=>y[1]-x[1]),good=st.filter(x=>x[2][0]==='ok');
+ let cards=talk.flatMap(x=>CARDS.filter(c=>c[0]===x[0]&&!c[2]).slice(0,2));if(!cards.length)cards=CARDS.filter(c=>c[2]).slice(0,4);
+ $('coupleBlock').classList.remove('hide');
+ $('coupleBlock').innerHTML=`
+ <div class="sec"><div class="panel" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="score serif" style="color:var(--red)">${p}<span style="font-size:28px">%</span></div><div><b style="font-size:20px">${compatLabel(p)}</b><p style="margin:4px 0 0;color:var(--mute)">你们有 ${good.length} 个维度很合拍，${talk.length} 个维度需要好好聊聊。契合度只是一个参考，真正重要的是你们愿不愿意聊。</p></div></div></div>
+ <div class="sec"><h3>两个人的婚恋观雷达</h3><div class="panel" style="color:var(--g2)">${radarSVG([[a.s,'#cf3b26'],[b.s,'#1d7a5e']],440)}<p class="note" style="text-align:center;margin:0"><span style="color:#cf3b26">●</span> 邀请人 &nbsp; <span style="color:#1d7a5e">●</span> 受邀人</p><div style="color:var(--ink)">${barsHTML(a.s,b.s)}</div></div></div>
+ <div class="sec"><h3>逐项看看</h3><div class="panel">${st.map(([i,diff,s])=>`<div class="stat"><b>${DIMS[i][0]}</b><div><span class="tag ${s[0]}">${s[1]}</span>${s[0]==='bad'?`<p>${DIMS[i][6]}</p>`:s[0]==='mid'?'<p>有些差别，说开了反而能互相补位。</p>':''}</div></div>`).join('')}</div></div>
+ <div class="sec"><h3>你们的对话卡</h3><p class="note" style="margin-top:-6px">找个轻松的时候，一人抽一张，轮流回答。</p>${cards.map(cardHTML).join('')}</div>
+ <div class="sec"><h3>你们接收爱的方式</h3><div class="two"><div class="panel"><b>邀请人：${LLN[a.l]}</b><p style="margin:4px 0 0">${LLTIP[a.l]}</p></div><div class="panel"><b>受邀人：${LLN[b.l]}</b><p style="margin:4px 0 0">${LLTIP[b.l]}</p></div></div></div>`;
+ $('soloBlock').innerHTML=`<div class="sec"><h3>各自的婚恋观</h3><div class="two">${[ka,kb].map((k,j)=>`<div class="panel"><small class="note">${j?'受邀人':'邀请人'}</small><div style="display:flex;gap:12px;align-items:center;margin:6px 0"><div class="seal serif" style="width:56px;height:56px;font-size:17px">${sealHTML(T[k][1])}</div><b class="serif" style="font-size:22px">${T[k][0]}</b></div><p style="margin:0;color:var(--mute)">${T[k][3]}</p></div>`).join('')}</div></div>`;
+ const link=SITE+'#c='+enc(a)+'.'+enc(b);
+ $('shareBox').innerHTML=`<b>📮 把报告发给 TA</b><p style="margin:6px 0 10px">复制下面的链接，TA 打开就能看到同一份报告。</p><div class="acts" style="margin-top:0"><button class="btn" id="copyRep">复制报告链接</button><a class="btn ghost" href="${SITE}#r=${enc(b)}" id="mine">只看我自己的结果</a></div>`;
+ $('copyRep').onclick=()=>copy('我们的《婚前该聊的那些事》契合报告出来了：契合度 '+p+'%。快来看看：'+link,'报告链接已复制');
+ $('mine').onclick=e=>{e.preventDefault();location.hash='r='+enc(b);route()};
+ renderShop(b.l,a.l);posterData={mode:'couple',a,b,p}}
+
+function renderShop(myL,taL){const gl=taL==null?myL:taL,g=LLGIFT[gl];
+ $('rshop').innerHTML=[
+ `<div class="item"><div class="pic">${cardsMock()}</div><div class="bd"><span class="k">专属周边 · 即将推出</span><b>我爱有缘 · 婚前对话卡</b><p>48 张问题卡，吃饭、旅行时抽着聊。</p><button class="go" onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'已加入心愿单 ✓':'加入心愿单'">加入心愿单</button></div></div>`,
+ `<div class="item"><div class="pic">${giftMock()}</div><div class="bd"><span class="k">${taL==null?'如果 TA 想送你礼物':'送 TA 礼物时'} · ${LLN[gl]}</span><b>${g[0]}</b><p>${g[1]}</p><a class="go" href="${jd(g[0])}" target="_blank" rel="noopener">去看看</a></div></div>`,
+ ...BOOKS.map(b=>`<div class="item"><div class="pic">${bookMock(b[0])}</div><div class="bd"><span class="k">书单</span><b>${b[0]}</b><p>${b[1]} · ${b[2]}</p><a class="go" href="${jd(b[0].replace(/[《》]/g,''))}" target="_blank" rel="noopener">去看看</a></div></div>`)].join('')}
+const jd=q=>'https://search.jd.com/Search?keyword='+encodeURIComponent(q);
+function sealSvg(x,y,sz,t){const f=sz*.36;return `<g transform="translate(${x} ${y}) rotate(-4)"><rect width="${sz}" height="${sz}" rx="${sz*.12}" fill="#cf3b26"/><rect x="${sz*.08}" y="${sz*.08}" width="${sz*.84}" height="${sz*.84}" rx="${sz*.08}" fill="none" stroke="#fff" stroke-width="${sz*.03}"/><text x="${sz/2}" y="${sz*.46}" text-anchor="middle" font-weight="900" font-size="${f}" fill="#fff">${t[0]}</text><text x="${sz/2}" y="${sz*.84}" text-anchor="middle" font-weight="900" font-size="${f}" fill="#fff">${t[1]}</text></g>`}
+function cardsMock(){return '<svg viewBox="0 0 200 160"><rect x="44" y="30" width="78" height="110" rx="8" fill="#fffdf7" stroke="#d8ccb2" transform="rotate(-10 83 85)"/><rect x="62" y="24" width="78" height="110" rx="8" fill="#fffdf7" stroke="#d8ccb2" transform="rotate(-2 101 79)"/><rect x="82" y="22" width="78" height="110" rx="8" fill="#12352d" transform="rotate(8 121 77)"/>'+sealSvg(100,52,46,'有缘')+'</svg>'}
+function giftMock(){return '<svg viewBox="0 0 200 160"><rect x="56" y="60" width="88" height="76" rx="6" fill="#cf3b26"/><rect x="50" y="46" width="100" height="22" rx="4" fill="#e2523d"/><rect x="94" y="46" width="12" height="90" fill="#f6d27a"/><path d="M100 46 C80 20 62 34 82 46 M100 46 C120 20 138 34 118 46" fill="none" stroke="#f6d27a" stroke-width="6"/></svg>'}
+function bookMock(t){return `<svg viewBox="0 0 200 160"><rect x="62" y="16" width="76" height="128" rx="4" fill="#12352d"/><rect x="62" y="16" width="8" height="128" fill="#0b241e"/><text x="104" y="40" text-anchor="middle" font-size="17" fill="#f6f1e6" font-weight="700" writing-mode="tb">${esc(t.replace(/[《》]/g,'')).slice(0,7)}</text></svg>`}
+
+function copy(text,msg){const done=()=>toast(msg);try{navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}catch(e){fallback(text,done)}}
+function fallback(text,done){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){prompt('复制这段文字：',text)}ta.remove()}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* ===== 海报 ===== */
+let posterData=null;
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function cSeal(c,x,y,sz,t){c.save();c.translate(x+sz/2,y+sz/2);c.rotate(-.06);c.fillStyle='#cf3b26';rr(c,-sz/2,-sz/2,sz,sz,sz*.12);c.fill();c.strokeStyle='#fff';c.lineWidth=sz*.03;rr(c,-sz*.42,-sz*.42,sz*.84,sz*.84,sz*.08);c.stroke();c.fillStyle='#fff';c.textAlign='center';c.font=`900 ${sz*.36}px ${SERIF}`;c.fillText(t[0],0,-sz*.05);c.fillText(t[1],0,sz*.33);c.restore()}
+const SERIF='"Noto Serif SC","Songti SC","STSong","SimSun",serif',SANS='"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+function cRadar(c,cx,cy,R,sets){const n=8,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};c.lineWidth=2;
+ for(let k=1;k<=4;k++){c.strokeStyle=k===2?'rgba(18,53,45,.35)':'rgba(18,53,45,.14)';c.setLineDash(k===2?[8,8]:[]);c.beginPath();for(let i=0;i<n;i++){const[x,y]=pt(i,R*k/4);i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();c.stroke()}c.setLineDash([]);
+ for(let i=0;i<n;i++){const[x,y]=pt(i,R);c.strokeStyle='rgba(18,53,45,.14)';c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);c.stroke()}
+ sets.forEach(([s,col,fill])=>{c.beginPath();s.forEach((v,i)=>{const[x,y]=pt(i,R*Math.max(.08,(v+10)/20));i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=col;c.lineWidth=5;c.stroke()});
+ c.fillStyle='#12352d';c.font=`700 32px ${SANS}`;c.textAlign='center';c.textBaseline='middle';DIMS.forEach((d,i)=>{const[x,y]=pt(i,R+60);c.fillText(d[3],x,y)});c.textBaseline='alphabetic';c.textAlign='left'}
+function cQR(c,text,x,y,size){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=size/(n+2);c.fillStyle='#fff';c.fillRect(x,y,size,size);c.fillStyle='#12352d';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(Math.floor(x+(k+1)*m),Math.floor(y+(r+1)*m),Math.ceil(m),Math.ceil(m))}
+async function makePoster(){try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const d=posterData;
+ c.fillStyle='#12352d';c.fillRect(0,0,W,H);c.fillStyle='#cfe6dc';c.font=`500 34px ${SANS}`;c.fillText('我爱有缘 · 婚前该聊的那些事',80,120);
+ if(d.mode==='solo'){const t=T[typeIdx(d.me.s)];cSeal(c,800,70,200,t[1]);
+  c.fillStyle='#a9cbbe';c.font=`500 40px ${SANS}`;c.fillText('我的婚恋观是',80,310);
+  c.fillStyle='#fff';c.font=`900 128px ${SERIF}`;c.fillText(t[0],72,455);
+  c.fillStyle='#e8f1ec';c.font=`500 42px ${SANS}`;c.fillText(t[3],80,545);
+  let x=80;c.font=`700 32px ${SANS}`;[...t[2].split(' · '),'爱的方式：'+LLN[d.me.l]].forEach(ch=>{const w=c.measureText(ch).width+48;c.fillStyle='#1d5446';rr(c,x,590,w,60,30);c.fill();c.fillStyle='#fff';c.fillText(ch,x+24,632);x+=w+14});
+  c.fillStyle='#f6f1e6';rr(c,60,700,W-120,700,36);c.fill();cRadar(c,W/2,1050,240,[[d.me.s,'#cf3b26','rgba(207,59,38,.22)']]);
+  c.fillStyle='#a9cbbe';c.font=`500 32px ${SANS}`;c.fillText('我最在意',80,1470);c.fillStyle='#fff';c.font=`700 40px ${SANS}`;c.fillText(top3(d.me.s).map(i=>DIMS[i][0]).join(' · '),80,1528)}
+ else{const ta=T[typeIdx(d.a.s)],tb=T[typeIdx(d.b.s)];cSeal(c,800,70,200,'有缘');
+  c.fillStyle='#a9cbbe';c.font=`500 40px ${SANS}`;c.fillText('我们的契合度',80,310);
+  c.fillStyle='#fff';c.font=`900 170px ${SERIF}`;c.fillText(d.p+'%',72,480);c.font=`700 46px ${SANS}`;c.fillStyle='#ffd9d1';c.fillText(compatLabel(d.p),80,560);
+  c.fillStyle='#e8f1ec';c.font=`700 44px ${SERIF}`;c.fillText(ta[0]+' × '+tb[0],80,640);
+  c.fillStyle='#f6f1e6';rr(c,60,700,W-120,700,36);c.fill();cRadar(c,W/2,1050,240,[[d.a.s,'#cf3b26','rgba(207,59,38,.18)'],[d.b.s,'#1d7a5e','rgba(29,122,94,.18)']]);
+  const st=DIMS.map((_,i)=>status(i,Math.abs(d.a.s[i]-d.b.s[i]))[0]);
+  c.font=`500 32px ${SANS}`;c.fillStyle='#a9cbbe';c.fillText('很合拍',80,1470);c.fillText('要聊聊',80,1530);
+  c.font=`700 34px ${SANS}`;const fit=(arr,max)=>{let out='';for(const x of arr){const t=out?out+' · '+x:x;if(c.measureText(t+' 等').width>max)return out+' 等';out=t}return out};c.fillStyle='#fff';c.fillText(fit(DIMS.filter((_,i)=>st[i]==='ok').map(x=>x[0]),760)||'—',220,1470);c.fillStyle='#ffd9d1';c.fillText(fit(DIMS.filter((_,i)=>st[i]==='bad').map(x=>x[0]),760)||'没有，太默契了',220,1530)}
+ const by=H-290;c.strokeStyle='rgba(207,230,220,.25)';c.lineWidth=2;c.beginPath();c.moveTo(80,by-40);c.lineTo(W-80,by-40);c.stroke();
+ cQR(c,SITE,80,by,250);c.fillStyle='#fff';c.font=`900 50px ${SERIF}`;c.fillText(d.mode==='solo'?'你是哪一种？':'你们合拍吗？',380,by+80);
+ c.fillStyle='#cfe6dc';c.font=`500 34px ${SANS}`;c.fillText('扫码测测你的婚恋观',380,by+145);c.fillText('也可以邀请 TA 一起测 · woai.you',380,by+200);
+ return cv.toDataURL('image/png')}
+$('poster').onclick=async()=>{if(!posterData)return;$('pimg').removeAttribute('src');$('pmodal').classList.remove('hide');const u=await makePoster();$('pimg').src=u;$('pdl').href=u};
+$('pclose').onclick=()=>$('pmodal').classList.add('hide');
+$('pmodal').onclick=e=>{if(e.target.id==='pmodal')$('pmodal').classList.add('hide')};
+
+/* ===== 路由 ===== */
+function route(){const h=location.hash.slice(1);let m;
+ if((m=h.match(/^c=([a-u]{8}[0-4])\.([a-u]{8}[0-4])$/))){const a=dec(m[1]),b=dec(m[2]);renderCouple(a,b);show('result');return}
+ if((m=h.match(/^r=([a-u]{8}[0-4])$/))){renderSolo(dec(m[1]));show('result');return}
+ if((m=h.match(/^i=([a-u]{8}[0-4])$/))){inviter=m[1];ans=new Array(N).fill(null);cur=0;save();$('inviteBanner').classList.remove('hide');$('startBtn').textContent='接受邀请，开始测试';show('intro');return}
+ load();if(inviter)$('inviteBanner').classList.remove('hide');
+ if(ans.some(a=>a!=null)&&ans.some(a=>a==null))$('startBtn').textContent='继续答题（已答 '+ans.filter(a=>a!=null).length+' 题）';
+ show('intro')}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

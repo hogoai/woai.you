@@ -27,6 +27,7 @@ jobs:
           mkdir -p _site
           cp index.html CNAME _site/
           cp -r sixiang _site/
+          mkdir -p _site/yuan && cp yuan/index.html _site/yuan/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site
