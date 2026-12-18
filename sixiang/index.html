@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>思想人格测试 · woai.you</title>
+<title>思想人格测试 · 我爱有</title>
 <meta name="description" content="60 道生活化题目，测出你属于 16 种思想人格中的哪一种，看看哪些思想家、科学家、艺术家和你最像，并获得专属书单。">
 <meta property="og:title" content="思想人格测试 · 你是哪一种？">
 <meta property="og:description" content="10 个维度，16 种思想人格，135 位世界人物。">
@@ -609,7 +609,7 @@ function drawQR(ctx,text,x,y,size){const q=qrcode(0,'M');q.addData(text);q.make(
 async function makePoster(s){try{await document.fonts.ready}catch(e){}
  const k=typeIndex(s),t=T[k],W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
  ctx.fillStyle='#12352d';ctx.fillRect(0,0,W,H);
- ctx.fillStyle='#cfe6dc';ctx.font='500 34px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.textAlign='left';ctx.fillText('思想人格测试 · 10 维 60 题',80,120);
+ ctx.fillStyle='#cfe6dc';ctx.font='500 34px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.textAlign='left';ctx.fillText('我爱有 · 思想人格测试  woai.you',80,120);
  drawSeal(ctx,800,70,200,[SEAL[k][0],SEAL[k][1]]);
  ctx.fillStyle='#a9cbbe';ctx.font='500 40px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.fillText('我的思想人格是',80,300);
  ctx.fillStyle='#fff';ctx.font='900 132px "Noto Serif SC","Songti SC","STSong","SimSun",serif';ctx.fillText(t[0],72,450);
