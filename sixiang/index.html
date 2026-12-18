@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思想人格测试 · woai.you</title>
+<meta name="description" content="60 道生活化题目，测出你属于 16 种思想人格中的哪一种，看看哪些思想家、科学家、艺术家和你最像，并获得专属书单。">
+<meta property="og:title" content="思想人格测试 · 你是哪一种？">
+<meta property="og:description" content="10 个维度，16 种思想人格，135 位世界人物。">
+<link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#15201c,#e8eee9);--mute:light-dark(#5b6762,#9fb0a8);--line:light-dark(#dde4e0,#25332e);--card:light-dark(#f3f6f4,#14211d);--g:#12352d;--g2:#1d5446;--red:#cf3b26;--pale:#cfe6dc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;line-height:1.15;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{background:var(--red);color:#fff;padding:12px 26px;font-weight:700;font-size:17px}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;padding:10px 20px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--g);color:#f3f8f5}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:44px}
+#hero h1{font-size:clamp(34px,5.4vw,54px);font-weight:900}
+#hero p{color:#cfe2d9;font-size:17px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 26px;color:#e9f3ee;font-size:15px}
+.facts b{color:#fff;font-size:22px;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;margin-right:4px}
+#compass{width:100%;max-width:440px;justify-self:center}
+#resume{margin-left:10px;color:#fff;border-color:#9cc7b6}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:30px}#compass{max-width:330px;order:-1}}
+</style>
+<header id="hero">
+<div class="wrap">
+<div>
+<h1>你的思想，<br>更像哪位哲人？</h1>
+<p>从孔子、庄子到芒格、孙正义，用 60 道生活里的小选择，测出你看待自我、规则、人生、科技和财富的方式。</p>
+<div class="facts"><span><b>10</b>个价值维度</span><span><b>60</b>道题</span><span><b>16</b>种思想人格</span><span><b>135</b>位思想家与榜样</span></div>
+<button class="btn" id="start">开始测试 · 约 9 分钟</button><button class="ghost hide" id="resume">继续上次进度</button>
+</div>
+<svg id="compass" viewBox="0 0 400 400" role="img" aria-label="十个维度组成的思想罗盘"></svg>
+</div>
+</header>
+
+<style>
+#home .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0}
+.steps div{border-top:3px solid var(--g2);padding-top:10px}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--mute);font-size:15px}
+#home h2{font-size:30px;margin:10px 0 6px}
+#home>.wrap>p{color:var(--mute);margin:0 0 18px}
+#types{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:48px}
+.tcard{background:var(--card);border-radius:14px;padding:14px 16px}
+.tcard i{font-style:normal;color:var(--red);font-weight:700;font-size:13px}
+.tcard b{display:block;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:19px;margin:2px 0}
+.tcard span{color:var(--mute);font-size:14px}
+@media(max-width:600px){#home .steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="home"><div class="wrap">
+<div class="steps"><div><b>① 凭直觉作答</b><span>没有对错，选最接近你真实想法的一项</span></div><div><b>② 得到思想人格</b><span>10 个维度的位置、适合你的人生角色</span></div><div><b>③ 领取专属书单</b><span>从入门到进阶，读懂和你相似的人</span></div></div>
+<h2>16 种思想人格</h2>
+<p>由“自我与群体”“秩序与自由”“入世与出世”“科技观”四个维度组合而成。</p>
+<div id="types"></div>
+</div></main>
+
+<style>
+#quiz{max-width:760px;margin:0 auto;padding:22px 20px 60px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin:10px 0 26px}
+#qtext{font-size:clamp(23px,3.6vw,31px);font-weight:600;min-height:3.2em}
+#opts{display:grid;gap:10px;margin:24px 0}
+#opts button{background:var(--card);color:var(--ink);text-align:left;padding:14px 18px;font-size:17px;border:2px solid transparent}
+#opts button:hover{border-color:var(--g2)}
+#opts button.on{border-color:var(--red);background:light-dark(#fff1ee,#2a1713)}
+#opts kbd{display:inline-block;width:26px;color:var(--mute);font-family:inherit}
+.qnav{display:flex;justify-content:space-between;gap:10px}
+.qnav button{background:transparent;color:var(--mute);padding:8px 4px}
+</style>
+<section id="quiz" class="hide" aria-live="polite">
+<div class="bar"><i id="prog"></i></div>
+<div class="qmeta"><span id="qdim"></span><span id="qnum"></span></div>
+<h2 id="qtext"></h2>
+<div id="opts"></div>
+<div class="qnav"><button id="prev">← 上一题</button><button id="quit">保存并退出</button></div>
+</section>
+
+<style>
+#result{display:block}
+.rhead{background:var(--g);color:#f3f8f5}
+.rhead .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:36px;padding-bottom:36px}
+.rradar{text-align:center}.rradar svg{width:100%;max-width:420px}.rradar small{display:block;color:#a9cbbe;font-size:13px}
+.rhead small{color:#bcd8cc;font-size:15px}
+.rhead h1{font-size:clamp(40px,7vw,64px);font-weight:900;margin:6px 0 8px}
+.rhead p{font-size:19px;margin:0 0 14px;color:#e6f1ec}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid #6f9e8d;border-radius:99px;padding:3px 12px;font-size:14px}
+.seal{width:120px;height:120px;border:5px solid var(--red);border-radius:16px;color:var(--red);background:#fff;display:grid;place-items:center;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:900;font-size:40px;line-height:1.1;text-align:center;transform:rotate(-6deg);padding:10px}
+.sec{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:26px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.desc{font-size:18px}
+.pc div{background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.pc b{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.rhead .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="result" class="hide">
+<div class="rhead"><div class="wrap">
+<div><small>你的思想人格</small><h1 id="rname"></h1><p id="rline"></p><div class="chips" id="rchips"></div></div>
+<div class="rradar"><svg id="rradar" viewBox="-10 -10 420 420" role="img" aria-label="你的十维思想雷达图"></svg><small>越靠外越偏向轴上写的那一端；虚线为平衡线</small></div>
+</div></div>
+<div class="wrap">
+<div class="sec two"><div><h2>你是这样的人</h2><p class="desc" id="rdesc"></p><p style="color:var(--mute)">代表思想家：<b id="rthink" style="color:var(--ink)"></b></p></div>
+<div class="pc"><div><b>你的优势</b><span id="rpro"></span></div><div><b>需要留意的盲点</b><span id="rcon"></span></div></div></div>
+
+<style>
+.dims{display:grid;gap:16px}
+.dim .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.dim .lab b{color:var(--ink);font-size:15px}
+.track{position:relative;height:14px;background:var(--card);border-radius:9px;margin:6px 0 4px}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--line)}
+.track i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--g2)}
+.track i.a{background:var(--red)}
+.dim p{margin:4px 0 0;font-size:15px}
+</style>
+<style>
+.roles{display:flex;flex-wrap:wrap;gap:10px}
+.roles span{background:var(--g);color:#fff;border-radius:12px;padding:10px 18px;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:20px;font-weight:600}
+.money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.money h3{font-size:30px;color:var(--red);margin:4px 0 8px}
+@media(max-width:760px){.money{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="sec"><h2>你适合成为</h2><div class="roles" id="rroles"></div><p class="note">按你的思想人格推荐的方向，不是唯一答案。</p></div>
+<style>
+.mx{display:grid;grid-template-columns:5.5em repeat(4,minmax(0,1fr));gap:6px;font-size:14px}
+.mx b{font-weight:500;color:var(--mute);font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+.mx div{background:var(--card);border-radius:10px;padding:10px 6px;text-align:center;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:600;min-height:58px;display:flex;align-items:center;justify-content:center;line-height:1.25}
+.mx div.me{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(207,59,38,.35);transform:scale(1.04)}
+@media(max-width:520px){.mx{font-size:12px;grid-template-columns:3.6em repeat(4,minmax(0,1fr))}.mx div{min-height:52px;padding:6px 3px}}
+</style>
+<style>
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.model{background:var(--g);color:#eef6f2;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.model small{color:#a9cbbe}
+.model b{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:24px;color:#fff}
+.model p{margin:0;font-size:15px;flex:1}
+.model .mbar{background:#2f6555}
+.model a{color:#ffd9d1;font-weight:700;text-decoration:none;font-size:15px}
+</style>
+<div class="sec"><h2>你可以学习的科技财富榜样</h2><div class="models" id="rmodels"></div><p class="note">榜样不是完美的人：推荐的传记里也写了他们的争议和失败。</p></div>
+<div class="sec"><h2>和你风格相近的世界政治家</h2><p class="note" style="margin-top:-6px">读读他们的故事，看他们怎样从普通人走到世界舞台。</p><div class="models" id="rpols"></div><p class="note">只按价值倾向比较领导风格，不代表对其政策的评价。</p></div>
+<div class="sec"><h2>和你气质相近的科学家与发明家</h2><div class="models" id="rscis"></div></div>
+<div class="sec"><h2>和你气质相近的艺术家与运动员</h2><div class="models" id="rarts"></div></div>
+<div class="sec"><h2>你在 16 种人格中的位置</h2><div class="mx" id="rmx"></div></div>
+<div class="sec money"><div><small style="color:var(--mute)">你的财富观</small><h3 id="mname"></h3><p id="mdesc"></p></div><div><div class="books" id="mbooks"></div><p class="note">测试结果和书单仅供参考，不构成投资建议。</p></div></div>
+<div class="sec"><h2>你在 10 个维度上的位置</h2><div class="dims" id="rdims"></div></div>
+
+<style>
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.book{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.book i{font-style:normal;font-size:13px;color:var(--red);font-weight:700}
+.book b{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:19px}
+.book span{color:var(--mute);font-size:14px;flex:1}
+.book a{align-self:flex-start;margin-top:6px;color:var(--g2);font-weight:700;text-decoration:none;border-bottom:2px solid var(--pale)}
+:root[data-theme=dark] .book a{color:var(--pale)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .book a{color:var(--pale)}}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<div class="sec"><h2>给你的入门书单</h2><div class="books" id="rbooks"></div><p class="note">MVP 示例链接：目前跳到京东搜索页，上线后替换成你的京东联盟分佣链接。</p></div>
+<style>
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+@media(max-width:560px){.shop{grid-template-columns:1fr 1fr;gap:10px}.shop .item .pic{height:118px}.shop .item .pic svg{height:104px}.shop .item .bd{padding:12px}.shop .item b{font-size:15px}.shop .item p{display:none}.shop .item .row{flex-direction:column;align-items:stretch;gap:8px}.shop .item .btn2{text-align:center}.item .price[style]{font-size:13px!important}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item .pic{background:linear-gradient(160deg,#e9f2ee,#d4e6dd);height:170px;display:flex;align-items:center;justify-content:center}
+.item.dark .pic{background:linear-gradient(160deg,#1d5446,#12352d)}
+.item .pic svg{height:150px;width:auto}
+.item .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item .tag{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.05em}
+.item b{font-size:17px;line-height:1.4}
+.item p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.item .row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.item .price{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:22px;font-weight:700;color:var(--ink)}
+.item .btn2{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--g);color:#fff;text-decoration:none}
+.item .btn2.on{background:var(--red)}
+</style>
+<div class="sec"><h2>为你推荐</h2><p class="note" style="margin-top:-6px">根据你的人格类型挑选：一件专属周边、一份数字内容、一件生活好物。</p><div class="shop" id="rshop"></div><p class="note">示例效果：自有周边的价格为建议售价，其他商品暂时跳到京东搜索页，上线后换成分佣链接。</p></div>
+
+<style>
+#paywall{background:var(--card);border-radius:18px;padding:24px;margin:30px 0}
+#paywall ul{margin:10px 0 18px;padding-left:20px}
+.think{display:grid;gap:10px}
+.think div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 14px}
+.think em{font-style:normal;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:22px;color:var(--red);width:1.4em}
+.think b{display:block}
+.think span{color:var(--mute);font-size:14px}
+.think strong{font-size:18px}
+.mbar{display:block;height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}.mbar i{display:block;height:100%;background:var(--red)}
+#full .books{margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:30px 0 60px}
+.acts button{background:var(--card);color:var(--ink);padding:10px 20px;font-weight:600}
+#copied{color:var(--g2);align-self:center}
+</style>
+<div id="paywall">
+<h2 style="font-size:24px">完整报告</h2>
+<p style="margin:8px 0 0">完整报告包含：</p>
+<ul><li>与你最契合的 5 位思想家，以及每位的核心观点</li><li>10 个维度逐项解读：你和谁站在一起</li><li>按你的维度组合定制的 8 本延伸书单</li></ul>
+<button class="btn" id="unlock">查看完整报告</button><p class="note" id="paynote" style="margin-top:10px"></p>
+<div id="full" class="hide">
+<h3 style="font-size:20px;margin:22px 0 10px">与你最契合的思想家</h3><div class="think" id="rthinkers"></div>
+<h3 style="font-size:20px;margin:24px 0 4px">延伸书单</h3><div class="books" id="rmore"></div>
+</div>
+</div>
+<div class="acts"><button id="poster" style="background:var(--red);color:#fff">生成分享海报</button><button id="share">复制结果文字</button><button id="again">重新测试</button><span id="copied"></span></div>
+</div>
+</section>
+
+<div id="pmodal" class="hide" role="dialog" aria-label="分享海报"><div class="pbox"><p class="ptip">长按图片保存，或发送给朋友</p><img id="pimg" alt="你的思想人格分享海报"><div class="pacts"><a class="btn" id="pdl" download="思想人格海报.png">下载海报</a><button id="pclose">关闭</button></div></div></div>
+<script>/* qrcode-generator 1.4.4 (c) Kazuhiko Arase, MIT license */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<style>
+#pmodal{position:fixed;inset:0;background:rgba(6,18,15,.78);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+#pmodal.hide{display:none}
+.pbox{max-width:420px;width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pbox img{width:100%;max-height:72vh;object-fit:contain;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#12352d;min-height:200px}
+.ptip{color:#cfe6dc;margin:0;font-size:15px}
+.pacts{display:flex;gap:10px}
+.pacts button{background:#fff;color:#12352d;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}
+.pacts .btn{text-decoration:none}
+</style>
+<script>
+{
+const DIMS=[
+['自我与群体','个人自主','群体和谐','杨朱、穆勒','孔子','独行','共融'],
+['秩序与自由','规则秩序','自然随性','韩非子、斯多葛学派','老子、庄子','立规','随性'],
+['公平与效率','平等分享','竞争激励','墨子、孟子','亚当·斯密、商鞅'],
+['传统与变革','尊重传统','拥抱创新','孔子、伯克','韩非子、笛卡尔'],
+['理性与情感','逻辑分析','直觉体悟','亚里士多德、休谟','王阳明、禅宗'],
+['入世与出世','积极进取','淡泊超脱','孟子、范仲淹','庄子、陶渊明','进取','超脱'],
+['人性观','性善·信任','性恶·约束','孟子、卢梭','荀子、霍布斯'],
+['本土与世界','本土扎根','世界主义','乡土传统','斯多葛学派、蒙田'],
+['科技观','拥抱科技','审慎科技','库兹韦尔、凯文·凯利、李飞飞','波兹曼、海特、韩炳哲','拥抱','审慎'],
+['财富观','稳健守成','进取流动','格雷厄姆、巴菲特、芒格','孙正义、范蠡、清崎']];
+const Q=[
+[1,'A','做重大决定时，我更相信自己的判断，而不是家人或朋友的意见。'],
+[1,'A','只要不妨碍别人，每个人怎么生活都是他自己的事。'],
+[1,'A','我宁愿一个人把事做好，也不愿为了配合团队而放慢节奏。'],
+[1,'B','团队取得成绩时，集体的荣誉比个人表现更重要。'],
+[1,'B','为了家庭的和睦，个人有时应该让一步。'],
+[1,'B','一个人的价值，很大程度上体现在他对身边人的责任上。'],
+[2,'A','遇到不合理的规定，我通常先遵守，再想办法改变它。'],
+[2,'A','一个组织运转得好，关键在于制度清晰、赏罚分明。'],
+[2,'A','我喜欢提前做好计划，按计划行事让我安心。'],
+[2,'B','很多事情顺其自然，反而比刻意安排结果更好。'],
+[2,'B','规矩太多，会压抑人的创造力。'],
+[2,'B','旅行时临时改变路线，我会觉得有意思而不是烦躁。'],
+[3,'A','团队拿到奖金时，平均分比按贡献分更好。'],
+[3,'A','一个群体里，强者照顾弱者是理所当然的。'],
+[3,'A','比起自己拿第一，我更在意大家都不掉队。'],
+[3,'B','有竞争才有进步，排名和比较是必要的。'],
+[3,'B','谁付出多、能力强，谁就应该得到更多回报。'],
+[3,'B','过于强调平均，会让努力的人失去动力。'],
+[4,'A','传统节日的习俗和仪式值得认真保留下来。'],
+[4,'A','老一辈的经验，往往比书本上的新理论更可靠。'],
+[4,'A','一件事如果几百年来都这样做，通常有它的道理。'],
+[4,'B','我喜欢尝试新事物，哪怕它还不成熟。'],
+[4,'B','很多旧习惯只是因为“一直这样”，并没有真正的理由。'],
+[4,'B','年轻人应该大胆质疑长辈的观点。'],
+[5,'A','做选择前，我习惯把利弊一条条列出来比较。'],
+[5,'A','没有证据支持的说法，我很难真正相信。'],
+[5,'A','我认为大部分问题都能通过逻辑分析找到答案。'],
+[5,'B','有时候第一感觉比反复分析更准确。'],
+[5,'B','真正重要的道理，往往要靠亲身体悟，而不是靠推理。'],
+[5,'B','一首诗或一幅画带给我的触动，很难用道理解释清楚。'],
+[6,'A','人生应该有明确的目标，并且全力以赴去实现。'],
+[6,'A','我希望自己的工作能对社会产生实际的影响。'],
+[6,'A','面对困难，与其退一步，不如迎难而上。'],
+[6,'B','名利是身外之物，内心的平静才最重要。'],
+[6,'B','如果条件允许，我愿意过一种简单、远离喧嚣的生活。'],
+[6,'B','很多烦恼来自想要太多，学会放下比争取更重要。'],
+[7,'A','大多数人只要被善待，也会善待别人。'],
+[7,'A','即使犯过错的人，内心也有向善的一面。'],
+[7,'A','和陌生人打交道时，我倾向于先相信对方。'],
+[7,'B','没有规则约束，人很容易变得自私。'],
+[7,'B','人的良好品行，主要是靠教育和后天培养出来的。'],
+[7,'B','合作时把责任写清楚，比依靠彼此的信任更可靠。'],
+[8,'A','无论走到哪里，家乡的生活方式最让我自在。'],
+[8,'A','先读懂自己文化的经典，再去看外面的世界。'],
+[8,'A','我更愿意在熟悉的城市长期生活，而不是四处漂泊。'],
+[8,'B','我向往去不同的国家生活一段时间，体验不同的文化。'],
+[8,'B','不同文化之间的共同点，比差异更多。'],
+[8,'B','和来自不同背景的人交朋友，让我收获很多。'],
+[9,'A','我愿意让AI帮我做一些重要的决定，比如理财或职业规划。'],
+[9,'A','如果有安全的技术能让人健康地活到150岁，我会选择使用。'],
+[9,'A','互联网和AI让世界各地的人联系得更紧密，这是人类进步的方向。'],
+[9,'B','我会刻意限制自己刷手机、看短视频的时间。'],
+[9,'B','孩子上中学之前，最好不要拥有自己的智能手机。'],
+[9,'B','有些工作即使机器能做得更好，也应该留给人来做。'],
+[10,'A','有一套属于自己的房子，才算真正有了家。'],
+[10,'A','钱最好放在稳妥的地方，宁可少赚，也不能亏本。'],
+[10,'A','我习惯每月先存下一部分收入，再安排其他开销。'],
+[10,'B','年轻时与其攒钱，不如把钱投在学习、经验和人脉上。'],
+[10,'B','看准了机会，我愿意承担较大的风险去争取更高的回报。'],
+[10,'B','租房住也可以过得很幸福，不一定非要买房。']];
+const T=[
+['实验开拓者','培根、笛卡尔','相信方法和知识的力量，用新工具改造世界',['《培根论说文集》','《哲学的故事》','《谈谈方法》'],'你习惯独立判断，做事讲方法、讲步骤，喜欢用实验和数据验证想法。面对新技术，你的第一反应是“这能用来做什么”。你相信，只要方法对了，大多数问题都能被解决。','执行力强、学习新东西快、做事有条理','容易低估人情和情绪的作用；过于相信“方法万能”'],
+['自律哲人','康德','给自己立规矩，独立思考，对新事物先想清楚再接受',['《哲学的故事》','《西方哲学史》','《纯粹理性批判》'],'你对自己要求很高，作息、原则、底线都很清楚。你不随大流，凡事要自己想明白。新潮流来时，你不会急着追，而是先问：这样做对吗？','可靠、有原则、思考深入','对自己和别人都可能过于严格；有时显得固执'],
+['逻辑极客','维特根斯坦','沉迷逻辑和系统，不在乎名利，只在乎把问题想透',['《你的第一本哲学书》','《人机对齐》','《逻辑哲学论》'],'你喜欢拆解问题、研究系统怎样运转，常常一钻进去就忘了时间。外界的名利对你吸引力不大，你更在乎“把这件事真正弄懂”。你对新技术很感兴趣，愿意第一个上手研究。','专注、思维严密、动手研究能力强','不擅长表达自己；容易忽视身边人的感受'],
+['理性隐士','斯宾诺莎','安静地按自己的原则生活，用理性摆脱情绪的奴役',['《哲学的慰藉》','《人生的智慧》','《伦理学》'],'你喜欢安静、有序的生活，不爱热闹，也不追求出人头地。遇到烦恼时，你会试着理解它的来龙去脉，让自己平静下来。对层出不穷的新东西，你保持距离，只取真正需要的。','情绪稳定、独立、内心丰富','容易与外界脱节；错过一些机会'],
+['破界先锋','凯文·凯利、库兹韦尔','不爱被规则束缚，相信科技会带来更好的未来',['《必然》','《奇点更近》','《生命3.0》'],'你讨厌按部就班，喜欢尝试没人做过的事。你对AI、新产品和新趋势充满热情，常常是朋友圈里最早用上新东西的人。你相信未来比现在更好，而且愿意亲手推动它。','创新、敢冒险、对趋势敏感','可能低估新技术的风险；容易三分钟热度'],
+['存在主义斗士','尼采、萨特、加缪','拒绝被定义，坚持自己选择人生，也警惕被时代裹挟',['《存在主义是一种人道主义》','《西西弗神话》','《查拉图斯特拉如是说》'],'你不愿意活成别人期待的样子，相信人生的意义要靠自己选择和创造。你有很强的行动力，但也对流行文化、算法推荐保持警惕，不想被“推着走”。','独立、真诚、有勇气','容易与环境对抗而感到孤独；有时过于较真'],
+['好奇漫游者','蒙田','对新事物充满好奇，边走边看，从不急着下结论',['《蒙田随笔全集》','《人类简史》','《哲学的慰藉》'],'你对世界充满好奇，喜欢旅行、读杂书、尝试各种新鲜体验。你不急着给事情下结论，更享受探索的过程。你不太在乎名利，但愿意让新技术为自己的生活增添乐趣。','开放、包容、有趣','兴趣太广而难以深入；做决定时容易犹豫'],
+['逍遥旅人','庄子、梭罗','远离喧嚣和功名，追求精神上的自由自在',['《瓦尔登湖》','《倦怠社会》','《庄子今注今译》'],'你向往简单、自由的生活，不喜欢被规则和KPI追着跑。你常觉得现代生活太吵、太快，愿意花时间亲近自然、独处和思考。在你看来，内心的自由比外在的成功重要得多。','淡定、有想象力、不随波逐流','可能显得消极或不合群；容易逃避现实压力'],
+['制度设计师','韩非子、柏拉图','擅长设计规则和组织，愿意用新方法让集体更高效',['《浪潮将至》','《理想国》','《韩非子集解》'],'你天生适合当组织者，看到混乱就想建立规则。你关心的是团队整体能不能运转好，也愿意引入新工具、新流程来提升效率。你相信好的制度比好的个人更可靠。','组织力强、有全局观、执行果断','可能过于看重效率而忽视个人感受'],
+['儒家君子','孔子、孟子','重责任、讲规矩、积极担当，珍惜传统与人情',['《论语译注》','《中国哲学简史》','《孟子译注》'],'你重视家庭、朋友和集体，愿意承担责任、照顾身边的人。你做事讲规矩，也努力上进，希望成为一个对社会有用的人。对新技术，你会先想想它对家人、对人际关系有什么影响。','可靠、有担当、重情义','容易背负太多责任；有时过于在意别人的看法'],
+['兼爱工匠','墨子','务实、节俭、动手能力强，不求名利，只求对大家有用',['《墨子》（全本全注全译）','《公正：该如何做是好？》','《投喂AI》'],'你是一个实干派，喜欢动手解决问题，也乐意把本事用来帮助别人。你生活简朴，不追求排场和名声。对新技术，你看重的是它是否实用、能不能让更多人受益。','务实、乐于助人、技术能力强','容易忽视自己的需要；可能显得不够浪漫'],
+['斯多葛守护者','马可·奥勒留、塞涅卡','默默尽职守护身边的人，内心平静，不为外物所动',['《沉思录》','《活出生命的意义》','《论幸福生活》'],'你是身边人的“定海神针”：认真履行职责，不抱怨，不张扬。你懂得区分能控制和不能控制的事，所以遇事比较平静。你对外界的诱惑和潮流保持距离，更看重内心的秩序。','稳重、坚韧、值得信赖','容易压抑自己的情绪；显得过于克制'],
+['地球村连接者','麦克卢汉、李飞飞','喜欢连接人与人，相信科技能拉近世界',['《我看见的世界》','《智人之上》','《理解媒介》'],'你善于交朋友，喜欢把不同的人和想法连接起来。你对互联网和AI持积极态度，相信它们能让世界更开放、让更多人获得机会。你精力充沛，常常是团队里的“桥梁”。','社交能力强、开放、乐观','可能低估技术带来的负面影响；精力容易分散'],
+['人文守望者','卢梭、弗洛姆、海特','关心人的情感与成长，提醒大家别被技术和竞争吞没',['《爱的艺术》','《焦虑的一代》','《爱弥儿》'],'你关心人，尤其关心孩子、家人和身边朋友的感受与成长。你积极参与生活，但对“手机式生活”和过度竞争保持警惕，常提醒大家放下屏幕、好好相处。','温暖、有同理心、有社会责任感','可能对新技术过于担忧；容易为别人操心太多'],
+['花园乐活家','伊壁鸠鲁','和朋友一起过简单快乐的生活，乐于用新东西让生活更舒服',['《哲学的慰藉》','《人生的智慧》','《自然与快乐：伊壁鸠鲁的哲学》'],'你相信幸福很简单：好朋友、好食物、好心情。你不追求名利，但很懂得享受生活，也乐于用新科技、新产品让生活更轻松。和你在一起的人通常都很放松。','乐观、随和、懂得生活','可能缺乏长远规划；遇到压力时容易回避'],
+['田园归隐者','老子、陶渊明','顺其自然、知足常乐，觉得生活不必被机器和效率追着跑',['《老子注译及评介》','《娱乐至死》','《中国哲学简史》'],'你相信“知足常乐”，喜欢平和、自然的生活节奏。你重视家人与邻里的关系，不爱争抢。对于越来越快的科技和信息流，你常常觉得“慢一点也挺好”。','平和、知足、有智慧','可能错过新机会；面对变化时适应较慢']];
+const H=[
+['老子','春秋 · 中国','道法自然，无为而无不为','《老子注译及评介》','陈鼓应 · 中华书局','2B 6B'],
+['孔子','春秋 · 中国','仁者爱人，克己复礼','《论语译注》','杨伯峻 · 中华书局','1B 4A 6A'],
+['墨子','战国 · 中国','兼爱、非攻、节用','《墨子》（全本全注全译）','中华书局','3A 7A'],
+['孟子','战国 · 中国','人性本善，人皆有恻隐之心','《孟子译注》','杨伯峻 · 中华书局','3A 6A 7A'],
+['庄子','战国 · 中国','逍遥游：摆脱功名束缚，求精神自由','《庄子今注今译》','陈鼓应 · 中华书局','2B 5B 6B'],
+['荀子','战国 · 中国','人性本恶，善来自后天教化','《荀子》（全本全注全译）','中华书局','2A 7B'],
+['韩非子','战国 · 中国','以法为本，赏罚分明','《韩非子集解》','王先慎 撰 · 中华书局','2A 3B 4B 7B'],
+['王阳明','明代 · 中国','心即理，知行合一，致良知','《传习录》','邓艾民 注 · 上海古籍出版社','5B 6A'],
+['苏格拉底','古希腊','未经省察的人生不值得过','《回忆苏格拉底》','吴永泉译 · 商务印书馆','4B 5A 7A'],
+['柏拉图','古希腊','现实只是理念的影子（洞穴比喻）','《理想国》','郭斌和、张竹明译 · 商务印书馆','2A 5A'],
+['亚里士多德','古希腊','幸福在于合乎德性的实践，美德是“中道”','《尼各马可伦理学》','廖申白译 · 商务印书馆','3B 5A 6A'],
+['伊壁鸠鲁','古希腊','快乐是身无痛苦、心无纷扰，而非纵欲','《自然与快乐：伊壁鸠鲁的哲学》','包利民等译 · 中国社会科学出版社','1A 6B'],
+['塞涅卡','古罗马','逆境不是惩罚，而是历练','《论幸福生活》','覃学岚译 · 译林出版社','2A 6B 8B'],
+['马可·奥勒留','古罗马','向内寻找宁静，做好自己的本分','《沉思录》','何怀宏译 · 中央编译出版社','2A 6B 8B'],
+['蒙田','法国','“我知道什么？”——怀疑、自省、宽容','《蒙田随笔全集》','马振骋译 · 上海书店出版社','1A 5A 8B'],
+['培根','英国','知识就是力量','《培根论说文集》','水天同译 · 商务印书馆','4B 5A'],
+['笛卡尔','法国','我思故我在','《谈谈方法》','王太庆译 · 商务印书馆','4B 5A'],
+['斯宾诺莎','荷兰','理解一切，就能摆脱情绪的奴役','《伦理学》','贺麟译 · 商务印书馆','5A 6B'],
+['休谟','英国','凡事看证据；理性往往服务于情感','《人类理解研究》','关文运译 · 商务印书馆','5A'],
+['卢梭','法国','人生而自由；回归自然，重视情感','《爱弥儿》','李平沤译 · 商务印书馆','2B 5B 7A'],
+['亚当·斯密','英国','人有同情心也追求自利；分工带来繁荣','《道德情操论》','蒋自强等译 · 商务印书馆','3B 8B'],
+['康德','德国','人是目的而不是工具；道德出于自律','《纯粹理性批判》','邓晓芒译 · 人民出版社','2A 5A'],
+['叔本华','德国','幸福首先取决于“人是什么”，而非拥有什么','《人生的智慧》','韦启昌译 · 上海人民出版社','1A 6B'],
+['穆勒','英国','只要不伤害他人，个人就该自由；追求最大幸福','《功利主义》','商务印书馆','1A 4B'],
+['梭罗','美国','简单生活，回归自然','《瓦尔登湖》','徐迟译 · 上海译文出版社','1A 6B'],
+['尼采','德国','成为你自己；重估一切价值','《查拉图斯特拉如是说》','孙周兴译 · 商务印书馆','1A 4B 6A'],
+['罗素','英国','用理性和怀疑精神看世界，也追求幸福与爱','《西方哲学史》','何兆武、李约瑟译 · 商务印书馆','5A 8B'],
+['冯友兰','中国','中国哲学追求“极高明而道中庸”','《中国哲学简史》','涂又光译 · 北京大学出版社',''],
+['加缪','法国','世界是荒诞的，但仍要反抗并热爱生活','《西西弗神话》','上海译文出版社','1A 6A'],
+['帕斯卡','法国','人是一根会思想的芦苇','《思想录》','何兆武译 · 商务印书馆','5B'],
+['黑格尔','德国','世界在矛盾与辩证运动中不断发展','《精神现象学》','贺麟、王玖兴译 · 商务印书馆','4B 5A'],
+['克尔凯郭尔','丹麦','人生有审美、伦理、宗教三种境界，必须亲自选择','《非此即彼》','京不特译 · 中国社会科学出版社','1A 5B'],
+['威廉·詹姆斯','美国','判断一个观念，要看它在实践中的效果','《实用主义》','陈羽纶、孙瑞禾译 · 商务印书馆','5A 6A'],
+['威尔·杜兰特','美国','把哲学从象牙塔带给普通人','《哲学的故事》','蒋剑峰、张程程译 · 文汇出版社',''],
+['维特根斯坦','奥地利/英国','凡是不可说的，必须保持沉默','《逻辑哲学论》','郭英译 · 商务印书馆','5A'],
+['海德格尔','德国','人是“向死而在”的存在，要活出本真的自己','《存在与时间》','陈嘉映、王庆节译 · 商务印书馆','1A 6B'],
+['弗洛姆','德国/美国','爱是一门需要学习的艺术，首先是给予','《爱的艺术》','李健鸣译 · 上海译文出版社','1B 7A'],
+['萨特','法国','存在先于本质：人通过选择成为自己','《存在主义是一种人道主义》','周煦良、汤永宽译 · 上海译文出版社','1A 4B 6A'],
+['弗兰克尔','奥地利','人可以被夺走一切，唯独夺不走选择态度的自由','《活出生命的意义》','吕娜译 · 华夏出版社','6A 7A'],
+['波伏瓦','法国','女人不是天生的，而是后天形成的','《第二性》','郑克鲁译 · 上海译文出版社','1A 4B'],
+['托马斯·内格尔','美国','哲学从追问最基本的问题开始','《你的第一本哲学书》','宝树译','5A'],
+['彼得·辛格','澳大利亚','动物也能感受痛苦，它们的利益应被平等考虑','《动物解放》','祖述宪译 · 青岛出版社','3A 8B'],
+['迈克尔·桑德尔','美国','公正不只是计算利益，也关乎美德与共同善','《公正：该如何做是好？》','朱慧玲译 · 中信出版社','1B 3A'],
+['韩炳哲','韩国/德国','现代人在“我能行”中自我剥削，最终陷入倦怠','《倦怠社会》','王一力译 · 中信出版社','6B'],
+['阿兰·德波顿','英国','用哲学家的智慧化解日常烦恼','《哲学的慰藉》','资中筠译 · 上海译文出版社',''],
+['麦克卢汉','加拿大','媒介即讯息：每一种新媒介都在重塑人的感知','《理解媒介》','何道宽译 · 商务印书馆','9A'],
+['尼尔·波兹曼','美国','毁掉我们的，可能是我们热爱的娱乐','《娱乐至死》','章艳译 · 中信出版社','9B'],
+['凯文·凯利','美国','科技像生命一样进化，去中心化是大趋势','《必然》','电子工业出版社','9A'],
+['雷·库兹韦尔','美国','技术呈指数增长，人类终将与AI融合','《奇点更近》','芦义译 · 中国财政经济出版社','9A'],
+['尤瓦尔·赫拉利','以色列','信息网络塑造了人类历史，AI正在改写这张网络','《智人之上》','林俊宏译 · 中信出版社','9B'],
+['尼克·波斯特洛姆','瑞典/英国','比人聪明的机器只要目标和人不一致就可能危险','《超级智能》','张体伟、张玉青译 · 中信出版社','9B'],
+['迈克斯·泰格马克','瑞典/美国','人类要提前想清楚，想要怎样的AI未来','《生命3.0》','汪婕舒译 · 浙江教育出版社','9B'],
+['穆斯塔法·苏莱曼','英国','新技术浪潮无法阻挡，关键在于管控风险','《浪潮将至》','贾海波译 · 中信出版集团','9B'],
+['布莱恩·克里斯汀','美国','怎样让AI学会人类的价值观','《人机对齐》','唐璐译 · 湖南科学技术出版社','9B'],
+['乔纳森·海特','美国','“手机式童年”正在损害一代人的心理健康','《焦虑的一代》','赵学坤译 · 中国纺织出版社','9B'],
+['李飞飞','美国','以人为本的AI：技术应当服务于人','《我看见的世界》','中信出版社','9A'],
+['马尔登 等','英国','AI背后是全球数据标注工人的劳动','《投喂AI》','贾青青、牟一凡译 · 中信出版集团','9B'],
+['杨庆峰','中国','超级智能是否会到来，人类该如何应对','《超级智能：风险与应对》','西安交通大学出版社','9B'],
+['乔斯坦·贾德','挪威','用小说讲完西方哲学史','《苏菲的世界》','萧宝森译 · 作家出版社',''],
+['本杰明·格雷厄姆','美国','投资要留足“安全边际”，把投资和投机分开','《聪明的投资者》','王中华、黄一义译 · 人民邮电出版社','10A 5A'],
+['沃伦·巴菲特','美国','买好公司、长期持有，别人贪婪时要恐惧','《巴菲特致股东的信》','坎宁安 编 · 机械工业出版社','10A 2A'],
+['查理·芒格','美国','反过来想，总是反过来想；用多元思维模型做决策','《穷查理宝典》','李继宏译 · 中信出版社','10A 5A'],
+['霍华德·马克斯','美国','投资最重要的是控制风险、读懂周期','《投资最重要的事》','李莉、石继志译 · 中信出版社','10A'],
+['李录','中国/美国','价值投资是对复利和人类进步的长期信念','《文明、现代化、价值投资与中国》','中信出版社','10A 9A'],
+['摩根·豪泽尔','美国','理财好坏取决于行为而非智商，耐心与储蓄最重要','《金钱心理学》','李青宗译 · 民主与建设出版社','10A 6B'],
+['孙正义','日本','敢下重注，押注未来科技','《孙正义秘录》','大下英治 著 · 复旦大学出版社','10B 9A 6A'],
+['罗伯特·清崎','美国','让钱为你工作，分清资产和负债','《富爸爸穷爸爸》','财商启蒙读物','10B 4B'],
+['范蠡（司马迁记）','春秋 · 中国','善于经商致富，富了以后乐于行德散财','《史记·货殖列传》','中华书局','10B 3B'],
+['稻盛和夫','日本','敬天爱人：工作是磨炼心性的修行','《活法》','曹岫云译 · 东方出版社','1B 6A'],
+['瑞·达利欧','美国','以原则为基础生活和工作，极度求真','《原则》','中信出版集团','5A 2A']];
+const MODELS=[
+['埃隆·马斯克','特斯拉 · SpaceX','用第一性原理思考，敢于押注“不可能”的事业','《埃隆·马斯克传》','艾萨克森 著 · 中信出版集团','1A 2B 6A 9A 10B'],
+['黄仁勋','英伟达创始人','长期押注加速计算和AI，把显卡公司带成全球市值最高的公司之一','《英伟达之道》','金泰 著 · 中信出版集团','2A 5A 6A 9A'],
+['萨姆·奥特曼','OpenAI CEO','相信AI会带来前所未有的富足，主张尽早让公众使用','《乐观主义者》','繁体中文版已出版','6A 8B 9A 10B'],
+['马克·扎克伯格','Meta CEO','快速行动，把全世界的人连接在一起','《Facebook效应》','柯克帕特里克 著','1A 4B 6A 9A'],
+['马云','阿里巴巴创始人','让天下没有难做的生意','《马云传》','团结出版社','1B 4B 6A 10B'],
+['马化腾','腾讯创始人','把自己变成“小白”用户，一点点把体验做好','《腾讯传》','吴晓波 著','1B 2A 5A 9A'],
+['雷军','小米创始人','专注、极致、口碑、快；顺势而为','《小米创业思考》','雷军口述 · 中信出版社','1B 2A 6A 9A'],
+['史蒂夫·乔布斯','苹果联合创始人','站在科技与人文的交叉点，追求极致的产品','《史蒂夫·乔布斯传》','艾萨克森 著 · 中信出版集团','1A 4B 5B 6A'],
+['比尔·盖茨','微软创始人','用技术解决问题，把财富投入全球卫生和教育','《源代码》','鲁伊译 · 中信出版集团','3A 5A 9A'],
+['萨提亚·纳德拉','微软CEO','以成长型思维不断“刷新”自己和组织','《刷新》','陈召强、杨洋译 · 中信出版社','1B 7A 9A'],
+['杰夫·贝佐斯','亚马逊创始人','一切以客户为中心，永远保持“第一天”的创业心态','《一网打尽》','布拉德·斯通 著 · 中信出版社','5A 6A 9A 10B'],
+['菲尔·奈特','耐克创始人','就让别人说我疯狂吧，继续跑下去','《鞋狗》','奈特 著','1A 6A 10B'],
+['彼得·蒂尔','PayPal联合创始人','真正的创新是从0到1，去做别人没做过的事','《从0到1》','中信出版社','1A 9A 10B'],
+['安迪·格鲁夫','英特尔前CEO','只有偏执狂才能生存，要看清战略转折点','《只有偏执狂才能生存》','中信出版社','2A 5A 6A 9A'],
+['里德·哈斯廷斯','奈飞创始人','人才重于流程，自由与责任并重','《不拘一格》','哈斯廷斯、迈耶 著','1A 2B 9A'],
+['苏世民','黑石集团创始人','做大事和做小事一样难，所以要选宏大的目标','《苏世民：我的经验与教训》','中信出版集团','2A 6A 10B'],
+['柳井正','优衣库创始人','一胜九败：成功藏在无数次失败里','《一胜九败》','中信出版社','5A 6A 10B'],
+['彼得·林奇','传奇基金经理','买你了解的公司，普通人也能战胜华尔街','《战胜华尔街》','机械工业出版社','2A 5A 10A'],
+['乔治·索罗斯','量子基金创始人','市场认知会反过来改变市场','《金融炼金术》','海南出版社','1A 8B 10B'],
+['盛田昭夫','索尼创始人','把“日本制造”变成品质的代名词','《日本制造》','盛田昭夫 著','6A 8B 9A'],
+['松下幸之助','松下电器创始人','让好产品像自来水一样便宜、充足','《道路无限宽广》','松下幸之助 著','1B 2A 4A 7A']];
+const ART=[
+['贝多芬','作曲家','我要扼住命运的咽喉','《名人传》','傅雷译 · 人民文学出版社','1A 2B 6A'],
+['米开朗琪罗','雕塑家、画家','雕像本来就在石头里，我只是去掉多余的部分','《名人传》','傅雷译 · 人民文学出版社','1A 2A 4A 6A'],
+['文森特·梵高','画家','即使贫穷，也要保持对美和大自然的热爱','《亲爱的提奥》','世界图书出版公司','1A 2B 6B 7A'],
+['查理·卓别林','喜剧大师','用笑声讲出小人物的尊严','《卓别林自传》','叶冬心译 · 译林出版社','2B 3A 7A'],
+['宫崎骏','动画导演','无论多大年纪，都要一次次回到出发点','《出发点》','宫崎骏 著','4A 7A 9B'],
+['村上春树','作家','每天跑步，每天写作','《当我谈跑步时我谈些什么》','村上春树 著','1A 2A 6B'],
+['巴勃罗·毕加索','画家','我花了一辈子学习像孩子一样画画','《毕加索传》','','1A 2B 4B 6A'],
+['可可·香奈儿','时尚设计师','时尚会过去，风格永存','《香奈儿传》','','1A 4B 6A 10B'],
+['欧内斯特·海明威','作家','人可以被毁灭，但不能被打败','《老人与海》','海明威 著','1A 2B 6A'],
+['安藤忠雄','建筑师','没有学历也能靠自学走到世界顶峰','《安藤忠雄论建筑》','安藤忠雄 著','1A 2A 5A 6A']];
+const SPT=[
+['科比·布莱恩特','NBA传奇','你见过凌晨四点的洛杉矶吗？','《曼巴精神》','科比 著','1A 2A 6A'],
+['迈克尔·乔丹','篮球之神','我一次次失败，所以我成功了','《乔丹传》','拉赞比 著','1A 6A 10B'],
+['安德烈·阿加西','网球名将','在和自己的和解中成为冠军','《网：阿加西自传》','上海文化出版社','1A 2B 7A'],
+['莱昂内尔·梅西','球王','靠热爱和坚持，小个子也能成为球王','《梅西传》','','1B 6A 7A'],
+['贝利','巴西球王','热爱足球，也让足球属于每一个人','《贝利自传》','','1B 7A 8B'],
+['罗杰·费德勒','网球名将','优雅与坚持，可以并存','《费德勒传》','','2A 5A 10A'],
+['李小龙','功夫巨星','像水一样，以无法为有法','《截拳道之道》','李小龙 著','1A 4B 6A 8B'],
+['尤塞恩·博尔特','飞人','快乐地奔跑，也能跑出世界纪录','《博尔特自传》','','2B 6A'],
+['穆罕默德·阿里','拳王','像蝴蝶一样飞舞，像蜜蜂一样蜇人','《阿里传》','','1A 2B 6A']];
+const SCI=[
+['阿尔伯特·爱因斯坦','物理学家','想象力比知识更重要，永远不要停止提问','《爱因斯坦传》','艾萨克森 著 · 湖南科学技术出版社','1A 2B 5A 8B'],
+['玛丽·居里','两届诺贝尔奖得主','人生没有什么可怕的，只有需要理解的东西','《居里夫人文选》','北京大学出版社','2A 5A 6B 10A'],
+['理查德·费曼','物理学家','科学的第一原则是不要欺骗自己','《别闹了，费曼先生》','三联书店','1A 2B 5A 6B'],
+['史蒂芬·霍金','宇宙学家','无论生活多么艰难，总有你能做并能成功的事','《时间简史》','湖南科学技术出版社','5A 6A 9A'],
+['列奥纳多·达·芬奇','文艺复兴全才','用好奇心和观察力打通艺术与科学','《列奥纳多·达·芬奇传》','艾萨克森 著','1A 2B 4B 9A'],
+['艾萨克·牛顿','物理学家','如果说我看得更远，是因为站在巨人的肩上','《自然哲学之数学原理》','北京大学出版社','1A 2A 5A'],
+['查尔斯·达尔文','博物学家','能活下来的不是最强的，而是最能适应变化的','《物种起源》','达尔文 著','2A 4B 5A'],
+['艾伦·图灵','计算机科学之父','机器能思考吗？','《艾伦·图灵传》','霍奇斯 著','1A 5A 9A'],
+['尼古拉·特斯拉','发明家','现在属于他们，未来属于我','《特斯拉自传》','特斯拉 著','1A 6A 9A 10B'],
+['托马斯·爱迪生','发明家','我没有失败，只是找到了一万种行不通的方法','《爱迪生传》','','2A 6A 9A 10B']];
+const POL=[
+['弗拉基米尔·普京','俄罗斯总统','强调国家主权与强有力的中央权威','《强人治国：普京传》','罗克斯伯勒 著 · 中信出版社','2A 4A 6A 8A'],
+['唐纳德·特朗普','美国总统','大胆思考，用谈判和交易推进目标，主张“美国优先”','《特朗普自传》','中国青年出版社','1A 6A 8A 10B'],
+['埃马纽埃尔·马克龙','法国总统','超越传统左右之分，推动改革与欧洲一体化','《变革》','马克龙 著','5A 6A 8B 9A'],
+['安格拉·默克尔','德国前总理','理性、审慎，一步一步把问题解决','《自由：默克尔回忆录》','默克尔 著','2A 5A 8B 10A'],
+['李光耀','新加坡首任总理','务实治国，重视廉洁、效率与教育','《李光耀观天下》','北京大学出版社','1B 2A 5A 6A'],
+['纳尔逊·曼德拉','南非首位黑人总统','以宽恕与和解结束对立','《漫漫自由路》','理想国','1B 3A 7A 8B'],
+['本杰明·富兰克林','美国开国元勋','勤奋、节俭、自律，用13条美德修炼自己','《富兰克林自传》','蒲隆译 · 译林出版社','2A 5A 6A 10A'],
+['莫罕达斯·甘地','印度“圣雄”','以非暴力和自我克制改变世界','《甘地自传》','云南人民出版社','1B 4A 7A 8A'],
+['亨利·基辛格','美国前国务卿','以历史眼光和均势思维处理国际关系','《论领导力》','胡利平、林华译 · 中信出版社','2A 5A 8B'],
+['玛格丽特·撒切尔','英国首位女首相','坚持原则，靠勤奋和自立改变命运','《论领导力》','基辛格 著 · 中信出版社','1A 2A 6A 10A'],
+['夏尔·戴高乐','法兰西第五共和国首任总统','以坚定意志恢复国家的独立与尊严','《论领导力》','基辛格 著 · 中信出版社','2A 4A 8A'],
+['亚伯拉罕·林肯','美国第16任总统','民有、民治、民享','《林肯传》','卡耐基 著 · 北京联合出版公司','1B 3A 7A'],
+['温斯顿·丘吉尔','英国二战首相','永不放弃','《丘吉尔传》','罗伯茨 著 · 中信出版社','2A 4A 6A 8A']];
+const SHOP=[
+['开拓者印章帆布袋',59,'《从0到1》有声书','创客入门电子套件'],
+['自律哲人印章手账本',49,'斯多葛哲学入门音频课','番茄钟计时器'],
+['极客印章冰箱贴',29,'《哥德尔、艾舍尔、巴赫》电子书','机械键盘'],
+['隐士印章书签套装',25,'哲学经典电子书会员','降噪耳机'],
+['先锋印章帆布袋',59,'创业与创新音频课','城市通勤双肩包'],
+['尼采名言卡片套装',35,'存在主义入门音频课','贝多芬交响乐黑胶唱片'],
+['漫游印章明信片套装',29,'科普与博物有声书','拍立得相机'],
+['《庄子》名句书签',25,'《庄子》讲读音频课','户外露营装备'],
+['设计师印章冰箱贴',29,'管理与组织类音频课','规划白板与计划本'],
+['《论语》名句书签',25,'《论语》精讲音频课','书法文房四宝套装'],
+['工匠印章帆布袋',59,'公益与社会创新电子书','手作木工工具套装'],
+['《沉思录》名言卡片',35,'《沉思录》有声书','晨跑装备'],
+['地球村印章明信片',29,'外语学习会员','旅行行李箱'],
+['守望者印章书签',25,'艺术史音频课','艺术展与美术馆门票'],
+['乐活家印章冰箱贴',29,'生活美学有声书','多肉盆栽套装'],
+['陶渊明诗句书签',25,'《瓦尔登湖》有声书','茶具套装']];
+function sealSvg(x,y,sz,txt){const f=sz*.36;return `<g transform="translate(${x} ${y}) rotate(-4)"><rect width="${sz}" height="${sz}" rx="${sz*.12}" fill="#cf3b26"/><rect x="${sz*.08}" y="${sz*.08}" width="${sz*.84}" height="${sz*.84}" rx="${sz*.08}" fill="none" stroke="#fff" stroke-width="${sz*.03}"/><text x="${sz/2}" y="${sz*.46}" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="${f}" fill="#fff">${txt[0]}</text><text x="${sz/2}" y="${sz*.84}" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="${f}" fill="#fff">${txt[1]}</text></g>`}
+function mock(name,seal,typeName,quote){
+const S='<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">',E='</svg>';
+if(name.includes('帆布袋'))return S+'<path d="M70 48 Q70 18 100 18 Q130 18 130 48" fill="none" stroke="#c9b48f" stroke-width="7"/><path d="M48 46 H152 L146 150 H54 Z" fill="#f2ead8" stroke="#d8ccb2" stroke-width="2"/>'+sealSvg(76,66,48,seal)+`<text x="100" y="138" text-anchor="middle" font-size="10" fill="#12352d" font-family="Noto Sans SC,sans-serif">${typeName}</text>`+E;
+if(name.includes('手账'))return S+'<rect x="52" y="16" width="96" height="132" rx="6" fill="#12352d"/><rect x="58" y="16" width="5" height="132" fill="#0b241e"/><rect x="138" y="16" width="5" height="132" fill="#cf3b26"/>'+sealSvg(76,44,48,seal)+`<text x="100" y="124" text-anchor="middle" font-size="10" fill="#cfe6dc" font-family="Noto Sans SC,sans-serif">${typeName}</text>`+E;
+if(name.includes('冰箱贴'))return S+'<rect x="20" y="10" width="160" height="140" rx="10" fill="#e8ece9"/><line x1="20" y1="70" x2="180" y2="70" stroke="#d3dad6" stroke-width="2"/><circle cx="100" cy="82" r="44" fill="#fff" stroke="#c9b48f" stroke-width="4"/>'+sealSvg(72,54,56,seal)+E;
+if(name.includes('明信片'))return S+'<rect x="18" y="28" width="164" height="106" rx="4" fill="#fffdf7" stroke="#d8ccb2" transform="rotate(-3 100 80)"/><path d="M26 108 Q60 70 92 96 T160 80" fill="none" stroke="#9fc4b5" stroke-width="3"/>'+sealSvg(128,40,40,seal)+`<text x="34" y="56" font-size="11" fill="#12352d" font-family="Noto Serif SC,serif">${typeName}</text>`+E;
+if(name.includes('书签'))return S+'<rect x="62" y="18" width="34" height="128" rx="4" fill="#fffdf7" stroke="#d8ccb2" transform="rotate(-8 80 80)"/><rect x="104" y="18" width="34" height="128" rx="4" fill="#12352d" transform="rotate(6 120 80)"/><line x1="122" y1="10" x2="121" y2="22" stroke="#cf3b26" stroke-width="3"/>'+sealSvg(64,104,30,seal)+`<text x="121" y="40" text-anchor="middle" font-size="11" fill="#cfe6dc" font-family="Noto Serif SC,serif" writing-mode="tb">${esc(quote)}</text>`+E;
+return S+'<rect x="40" y="22" width="80" height="112" rx="6" fill="#fffdf7" stroke="#d8ccb2" transform="rotate(-6 80 78)"/><rect x="80" y="26" width="80" height="112" rx="6" fill="#12352d" transform="rotate(5 120 82)"/>'+sealSvg(98,94,32,seal)+`<text x="120" y="52" text-anchor="middle" font-size="11" fill="#cfe6dc" font-family="Noto Serif SC,serif" writing-mode="tb">${esc(quote)}</text>`+E}
+const ICON={audio:'<svg viewBox="0 0 200 160"><path d="M60 100 V82 a40 40 0 0 1 80 0 V100" fill="none" stroke="#cfe6dc" stroke-width="8"/><rect x="48" y="94" width="24" height="40" rx="8" fill="#cf3b26"/><rect x="128" y="94" width="24" height="40" rx="8" fill="#cf3b26"/></svg>',
+ebook:'<svg viewBox="0 0 200 160"><rect x="62" y="16" width="76" height="128" rx="10" fill="#0b241e" stroke="#cfe6dc" stroke-width="3"/><rect x="70" y="28" width="60" height="96" fill="#e8ece9"/><g stroke="#9aa5a0" stroke-width="3"><line x1="78" y1="44" x2="122" y2="44"/><line x1="78" y1="56" x2="122" y2="56"/><line x1="78" y1="68" x2="114" y2="68"/><line x1="78" y1="80" x2="122" y2="80"/><line x1="78" y1="92" x2="106" y2="92"/></g></svg>',
+gear:'<svg viewBox="0 0 200 160"><path d="M50 62 L100 40 L150 62 L100 84 Z" fill="#cfe6dc"/><path d="M50 62 V116 L100 140 V84 Z" fill="#9fc4b5"/><path d="M150 62 V116 L100 140 V84 Z" fill="#6fa08d"/><path d="M75 51 L125 73" stroke="#cf3b26" stroke-width="6"/></svg>'};
+const QUOTE=['敢为天下先','日省吾身','求其所以然','静以修身','破而后立','成为你自己','好奇即远方','逍遥游','规矩成方圆','君子不器','兼爱非攻','控制可控之事','四海之内','人文化成','日日是好日','采菊东篱下'];
+const ROLE=['科学家 · 工程师 · 发明家 · 产品经理','思想家 · 法官 · 学者 · 审计师','程序员 · 数学家 · 算法研究员 · 建筑师','作家 · 精算师 · 研究员 · 文献学者','企业家 · 风险投资人 · 科技产品经理 · 未来学家','作家 · 导演 · 记者 · 独立创作者','策展人 · 旅行作家 · 摄影师 · 人类学家','诗人 · 画家 · 独立设计师 · 自然向导','企业家 · 指挥家 · 管理者 · 律师','银行家 · 教育家 · 医生 · 公共服务者','工程师 · 匠人 · 医生 · 公益组织者','风控专家 · 飞行员 · 外科医生 · 法官','外交官 · 媒体人 · 主持人 · 国际贸易人','心理咨询师 · 教师 · 社工 · 儿科医生','美食家 · 生活方式主理人 · 室内设计师 · 旅行策划师','园艺师 · 茶人 · 书法家 · 手艺人'];
+const MONEY=[['稳健守成型','你看重安全感，习惯先存后花，重视“安居”。在投资上你更接近格雷厄姆、巴菲特和芒格：先求不亏，再求回报，耐心等待好机会。',['《聪明的投资者》','《穷查理宝典》','《金钱心理学》']],['攻守平衡型','你既看重稳定，也愿意为好机会承担一定风险。和霍华德·马克斯一样，你懂得在周期里调整攻守。',['《投资最重要的事》','《原则》','《金钱心理学》']],['进取流动型','你更愿意让钱流动起来：投资自己、投资机会，不被房子和存款绑住。你身上有孙正义的胆识，也有范蠡“致富又散财”的洒脱。',['《孙正义秘录》','《史记·货殖列传》','《富爸爸穷爸爸》']]];
+const SEAL=['开拓','自律','极客','隐士','先锋','斗士','漫游','逍遥','设计','君子','工匠','守护','连接','守望','乐活','归隐'];
+const OPTS=[['非常同意',2],['同意',1],['说不清 / 看情况',0],['不同意',-1],['非常不同意',-2]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={v:'home',i:0,a:Array(Q.length).fill(null)};
+
+function typeIndex(s){return (s[0]<0?8:0)+(s[1]<0?4:0)+(s[5]<0?2:0)+(s[8]<0?1:0)}
+function combo(k){const d=[0,1,5,8];return d.map((di,j)=>DIMS[di][(k>>(3-j))&1?6:5]).join('·')}
+function scores(){const s=Array(DIMS.length).fill(0);Q.forEach((q,i)=>{const v=st.a[i]??0;s[q[0]-1]+=q[1]==='A'?v:-v});return s}
+function pub(title){const h=[...H,...MODELS,...POL,...SCI,...ART,...SPT].find(x=>x[3]===title||x[3].includes(title.replace(/[《》]/g,'')));return h?h[4]:''}
+function jd(title){return 'https://search.jd.com/Search?keyword='+encodeURIComponent(title.replace(/[《》]|（.*?）/g,''))+'&enc=utf-8'}
+function bookCard(title,tag){return `<div class="book">${tag?`<i>${esc(tag)}</i>`:''}<b>${esc(title)}</b><span>${esc(pub(title))}</span><a href="${jd(title)}" target="_blank" rel="noopener">去京东看看 →</a></div>`}
+
+/* 首页：罗盘与人格卡片 */
+function radar(svg,vals,labels,seal,showPts){const cx=200,cy=200,R=140,n=vals.length;let g='';const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+[1,.75,.5,.25].forEach(f=>{g+=`<polygon points="${vals.map((_,i)=>pt(i,R*f).join(',')).join(' ')}" fill="none" stroke="#3f7a68" stroke-width="1" ${f===.5?'stroke-dasharray="4 4"':''}/>`});
+labels.forEach((l,i)=>{const[x,y]=pt(i,R),[lx,ly]=pt(i,R+28);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2f6555"/><text x="${lx}" y="${ly}" fill="#d9ece4" font-size="16" text-anchor="middle" dominant-baseline="middle">${esc(l)}</text>`});
+g+=`<polygon points="${vals.map((f,i)=>pt(i,R*f).join(',')).join(' ')}" fill="rgba(207,59,38,.38)" stroke="#e0492f" stroke-width="2.5" stroke-linejoin="round"/>`;
+if(showPts)vals.forEach((f,i)=>{const[x,y]=pt(i,R*f);g+=`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="#e0492f" stroke-width="2"/>`});
+const w=seal.length>1?58:64;g+=`<rect x="${200-w/2}" y="${200-w/2}" width="${w}" height="${w}" rx="9" fill="#fff" stroke="#cf3b26" stroke-width="4" transform="rotate(-6 200 200)"/>`;
+g+=seal.length>1?`<text x="200" y="190" fill="#cf3b26" font-size="20" font-weight="900" text-anchor="middle" dominant-baseline="middle" font-family="Noto Serif SC,serif">${esc(seal[0])}</text><text x="200" y="211" fill="#cf3b26" font-size="20" font-weight="900" text-anchor="middle" dominant-baseline="middle" font-family="Noto Serif SC,serif">${esc(seal[1])}</text>`:`<text x="200" y="202" fill="#cf3b26" font-size="26" font-weight="900" text-anchor="middle" dominant-baseline="middle" font-family="Noto Serif SC,serif">${esc(seal)}</text>`;
+svg.innerHTML=g}
+const SHORT=DIMS.map(d=>d[0].split('与')[0].replace('观',''));
+radar($('compass'),[.8,.45,.6,.35,.7,.9,.55,.4,.75,.5],SHORT,'思',false);
+$('types').innerHTML=T.map((t,k)=>`<div class="tcard"><i>${String(k+1).padStart(2,'0')} · ${combo(k)}</i><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('');
+
+function show(v){st.v=v;['hero','home','quiz','result'].forEach(id=>$(id).classList.add('hide'));if(v==='home'){$('hero').classList.remove('hide');$('home').classList.remove('hide')}else $(v).classList.remove('hide');window.scrollTo(0,0);save()}
+function save(){try{localStorage.setItem('sxrg',JSON.stringify(st))}catch(e){}}
+
+function renderQ(){const q=Q[st.i];$('prog').style.width=(st.i/Q.length*100)+'%';$('qdim').textContent=`维度 ${q[0]} · ${DIMS[q[0]-1][0]}`;$('qnum').textContent=`${st.i+1} / ${Q.length}`;$('qtext').textContent=q[2];
+$('opts').innerHTML=OPTS.map((o,k)=>`<button data-v="${o[1]}" class="${st.a[st.i]===o[1]?'on':''}"><kbd>${k+1}</kbd>${o[0]}</button>`).join('');$('prev').style.visibility=st.i?'visible':'hidden';save()}
+function answer(v){st.a[st.i]=v;if(st.i<Q.length-1){st.i++;renderQ()}else finish()}
+
+function match(list,s){const seed=s.join(',');const jit=n=>{let x=0;for(const c of seed+n)x=(x*31+c.charCodeAt(0))%997;return x/1e5};return list.filter(h=>h[5]).map(h=>{const c=h[5].split(' ');const sc=c.reduce((a,x)=>{const v=s[parseInt(x)-1];const sign=x.slice(-1)==='A'?1:-1;return a+sign*v/12},0)/(c.length+0.5)+jit(h[0]);return[h,sc]}).sort((a,b)=>b[1]-a[1])}
+function level(x){const a=Math.abs(x);return a<=2?'比较平衡':a<=6?'略微偏向':a<=10?'明显偏向':'强烈偏向'}
+function renderResult(s){const k=typeIndex(s),t=T[k];setupPay(enc(s));
+$('rname').textContent=t[0];$('rline').textContent=t[2];const AL=['个人','秩序','平等','传统','理性','进取','性善','本土','科技','稳健'];radar($('rradar'),s.map(x=>Math.max(.08,(x+12)/24)),AL,[SEAL[k].slice(0,1),SEAL[k].slice(1)],true);
+$('rchips').innerHTML=combo(k).split('·').map(c=>`<span>${c}</span>`).join('');
+$('rdesc').textContent=t[4];$('rthink').textContent=t[1];$('rpro').textContent=t[5];$('rcon').textContent=t[6];
+$('rdims').innerHTML=s.map((x,i)=>{const d=DIMS[i],w=Math.abs(x)/12*50,left=x>=0?50-w:50,side=x>0?d[1]:x<0?d[2]:'',who=x>0?d[3]:d[4];
+return `<div class="dim"><div class="lab"><span>${d[1]}</span><b>${d[0]}</b><span>${d[2]}</span></div><div class="track"><i class="${x>=0?'a':''}" style="left:${left}%;width:${Math.max(w,1.5)}%"></i></div><p>${Math.abs(x)<=2?'你在这一维度上比较平衡，两边的观点都能理解。':`你${level(x)}「${side}」，和${who}站得更近。`}</p></div>`}).join('');
+$('rbooks').innerHTML=t[3].map((b,j)=>bookCard(b,['入门','延伸','进阶'][j])).join('');
+{const cols=[[0,0],[0,1],[1,0],[1,1]],rows=[[0,0],[0,1],[1,0],[1,1]];let h='<b></b>'+cols.map(([a,b])=>`<b>${DIMS[5][5+a]}<br>${DIMS[8][5+b]}</b>`).join('');
+rows.forEach(([a,b])=>{h+=`<b>${DIMS[0][5+a]}<br>${DIMS[1][5+b]}</b>`;cols.forEach(([c,d])=>{const i=a*8+b*4+c*2+d;h+=`<div class="${i===k?'me':''}">${esc(T[i][0])}</div>`})});$('rmx').innerHTML=h}
+const card=([h,sc])=>{const pc=Math.round((sc+1)*50);return `<div class="model"><small>${esc(h[1])} · 契合度 ${pc}%</small><b>${esc(h[0])}</b><i class="mbar"><i style="width:${pc}%"></i></i><p>${esc(h[2])}</p><a href="${jd(h[3])}" target="_blank" rel="noopener">读${esc(h[3])} →</a></div>`};
+$('rmodels').innerHTML=match(MODELS,s).slice(0,3).map(card).join('');
+$('rpols').innerHTML=match(POL,s).slice(0,2).map(card).join('');
+$('rscis').innerHTML=match(SCI,s).slice(0,2).map(card).join('');
+$('rarts').innerHTML=[...match(ART,s).slice(0,2),...match(SPT,s).slice(0,2)].map(card).join('');
+const sp=SHOP[k],sl=SEAL[k];
+$('rshop').innerHTML=[
+`<div class="item"><div class="pic">${mock(sp[0],sl,t[0],QUOTE[k])}</div><div class="bd"><span class="tag">专属周边 · 只为${esc(t[0])}设计</span><b>${esc(sp[0])}</b><p>印着你的人格印章，适合自用，也适合送给同类型的朋友。</p><div class="row"><span class="price">¥${sp[1]}</span><button class="btn2" onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'已加入心愿单 ✓':'加入心愿单'">加入心愿单</button></div></div></div>`,
+`<div class="item dark"><div class="pic">${sp[2].includes('电子书')||sp[2].includes('会员')?ICON.ebook:ICON.audio}</div><div class="bd"><span class="tag">数字内容 · 通勤路上听</span><b>${esc(sp[2])}</b><p>和你的思想底色最贴近的入门内容，碎片时间就能开始。</p><div class="row"><span class="price" style="font-size:15px;color:var(--mute)">微信读书 / 得到</span><a class="btn2" href="${jd(sp[2])}" target="_blank" rel="noopener">去看看</a></div></div></div>`,
+`<div class="item dark"><div class="pic">${ICON.gear}</div><div class="bd"><span class="tag">生活好物 · 同类人都在用</span><b>${esc(sp[3])}</b><p>把你的人格变成日常习惯的小工具。</p><div class="row"><span class="price" style="font-size:15px;color:var(--mute)">京东好物</span><a class="btn2" href="${jd(sp[3])}" target="_blank" rel="noopener">去看看</a></div></div></div>`,
+`<div class="item dark"><div class="pic">${ICON.ebook}</div><div class="bd"><span class="tag">读书装备 · 书单一次装进去</span><b>墨水屏电子阅读器</b><p>汉王、掌阅、文石等国产品牌，护眼、续航长，适合读完你的整份书单。</p><div class="row"><span class="price" style="font-size:15px;color:var(--mute)">京东好物</span><a class="btn2" href="${jd('墨水屏阅读器')}" target="_blank" rel="noopener">去看看</a></div></div></div>`
+].join('');
+$('rroles').innerHTML=ROLE[k].split(' · ').map(r=>`<span>${r}</span>`).join('');
+const mi=s[9]>2?0:s[9]<-2?2:1,mm=MONEY[mi];$('mname').textContent=mm[0];$('mdesc').textContent=mm[1];$('mbooks').innerHTML=mm[2].map(b=>bookCard(b,'')).join('');
+const m=H.filter(h=>h[5]).map(h=>{const c=h[5].split(' ');const sc=c.reduce((a,x)=>{const v=s[parseInt(x)-1];const sign=x.slice(-1)==='A'?1:-1;return a+sign*v/12},0)/(c.length+0.5);return[h,sc]}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+$('rthinkers').innerHTML=m.map(([h,sc],j)=>{const pc=Math.round((sc+1)*50);return `<div><em>${j+1}</em><span><b>${esc(h[0])}</b><span>${esc(h[1])} · ${esc(h[2])}</span><i class="mbar"><i style="width:${pc}%"></i></i></span><strong>${pc}%</strong></div>`}).join('');
+const seen=new Set(t[3]),more=[];m.forEach(([h])=>{if(!seen.has(h[3])){seen.add(h[3]);more.push([h[3],h[0]])}});
+H.filter(h=>h[5].includes('9'+(s[8]>=0?'A':'B'))).forEach(h=>{if(more.length<8&&!seen.has(h[3])){seen.add(h[3]);more.push([h[3],h[0]])}});
+$('rmore').innerHTML=more.slice(0,8).map(([b,who])=>bookCard(b,who)).join('');
+$('share').dataset.t=`我在「思想人格测试」里测出来是「${t[0]}」：${t[2]}。代表思想家：${t[1]}；适合成为${ROLE[k].split(' · ').slice(0,2).join('、')}；财富观是「${mm[0]}」。你是哪一种？`}
+function enc(s){return 'r-'+s.map(x=>String.fromCharCode(97+x+12)).join('')}
+function dec(h){if(!/^r-[a-y]{10}$/.test(h))return null;return[...h.slice(2)].map(c=>c.charCodeAt(0)-97-12)}
+function finish(){$('prog').style.width='100%';const s=scores();renderResult(s);show('result');try{history.replaceState(null,'','#'+enc(s))}catch(e){location.hash=enc(s)}}
+
+$('start').onclick=()=>{st.i=0;st.a=Array(Q.length).fill(null);show('quiz');renderQ()};
+$('resume').onclick=()=>{show('quiz');renderQ()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.v)};
+$('prev').onclick=()=>{if(st.i>0){st.i--;renderQ()}};
+$('quit').onclick=()=>show('home');
+$('again').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}st={v:'home',i:0,a:Array(Q.length).fill(null)};show('home');$('resume').classList.add('hide')};
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText($('share').dataset.t);$('copied').textContent='已复制，可以粘贴到朋友圈或小红书'}catch(e){$('copied').textContent=$('share').dataset.t}};
+addEventListener('keydown',e=>{if(st.v!=='quiz')return;const n=+e.key;if(n>=1&&n<=5)answer(OPTS[n-1][1]);if(e.key==='ArrowLeft')$('prev').click()});
+
+/* ===== 上线配置 ===== */
+const CONFIG={
+  SITE_URL:'https://woai.you/sixiang/',        // 正式域名，例如 'https://你的域名/'；留空则用当前页面地址
+  PRICE:'¥9.9',
+  STRIPE_LINK:''      // Stripe Payment Link，例如 'https://buy.stripe.com/xxxx'；留空为测试模式
+};
+function siteUrl(){return CONFIG.SITE_URL||(location.origin+location.pathname)}
+/* ===== 付费解锁 ===== */
+let curCode='';
+function isPaid(code){try{return localStorage.getItem('paid_'+code)==='1'}catch(e){return false}}
+function setPaid(code){try{localStorage.setItem('paid_'+code,'1')}catch(e){}}
+function openFull(){$('full').classList.remove('hide');$('unlock').classList.add('hide');$('paynote').textContent=CONFIG.STRIPE_LINK?'已解锁，感谢支持！':''}
+function setupPay(code){curCode=code;$('full').classList.add('hide');$('unlock').classList.remove('hide');
+ if(isPaid(code)){openFull();return}
+ if(CONFIG.STRIPE_LINK){$('unlock').textContent=CONFIG.PRICE+' 解锁完整报告';$('paynote').textContent='支持微信支付、支付宝、银行卡。在微信里付款时，长按识别二维码即可。'}
+ else{$('unlock').textContent='免费查看完整报告';$('paynote').textContent=''}}
+$('unlock').onclick=()=>{
+ if(!CONFIG.STRIPE_LINK){setPaid(curCode);openFull();return}
+ const u=CONFIG.STRIPE_LINK+(CONFIG.STRIPE_LINK.includes('?')?'&':'?')+'client_reference_id='+curCode;
+ try{localStorage.setItem('pending',curCode)}catch(e){}
+ location.href=u};
+function checkReturn(){const q=new URLSearchParams(location.search);if(q.get('paid')){const c=dec(location.hash.slice(1))?location.hash.slice(1):(()=>{try{return localStorage.getItem('pending')}catch(e){return''}})();if(c)setPaid(c)}}
+/* ===== 分享海报 ===== */
+function wrapText(ctx,txt,x,y,maxW,lh,maxLines){let line='',lines=[];for(const ch of txt){if(ctx.measureText(line+ch).width>maxW){lines.push(line);line=ch}else line+=ch}if(line)lines.push(line);lines=lines.slice(0,maxLines);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh));return lines.length}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawSeal(ctx,x,y,sz,t2){ctx.save();ctx.translate(x+sz/2,y+sz/2);ctx.rotate(-.06);ctx.fillStyle='#cf3b26';rr(ctx,-sz/2,-sz/2,sz,sz,sz*.12);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=sz*.03;rr(ctx,-sz*.42,-sz*.42,sz*.84,sz*.84,sz*.08);ctx.stroke();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font=`900 ${sz*.36}px "Noto Serif SC","Songti SC","STSong","SimSun",serif`;ctx.fillText(t2[0],0,-sz*.05);ctx.fillText(t2[1],0,sz*.33);ctx.restore()}
+function drawRadar(ctx,cx,cy,R,vals,labels){const n=vals.length,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ ctx.lineWidth=2;for(let k=1;k<=4;k++){ctx.strokeStyle=k===2?'rgba(18,53,45,.35)':'rgba(18,53,45,.14)';ctx.setLineDash(k===2?[8,8]:[]);ctx.beginPath();for(let i=0;i<n;i++){const[x,y]=pt(i,R*k/4);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.stroke()}ctx.setLineDash([]);
+ for(let i=0;i<n;i++){const[x,y]=pt(i,R);ctx.strokeStyle='rgba(18,53,45,.14)';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke()}
+ ctx.beginPath();vals.forEach((v,i)=>{const[x,y]=pt(i,R*v);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle='rgba(207,59,38,.22)';ctx.fill();ctx.strokeStyle='#cf3b26';ctx.lineWidth=5;ctx.stroke();
+ vals.forEach((v,i)=>{const[x,y]=pt(i,R*v);ctx.fillStyle='#cf3b26';ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill()});
+ ctx.fillStyle='#12352d';ctx.font='700 34px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';labels.forEach((l,i)=>{const[x,y]=pt(i,R+54);ctx.fillText(l,x,y)});ctx.textBaseline='alphabetic'}
+function drawQR(ctx,text,x,y,size){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=size/(n+2);ctx.fillStyle='#fff';ctx.fillRect(x,y,size,size);ctx.fillStyle='#12352d';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))ctx.fillRect(Math.floor(x+(c+1)*m),Math.floor(y+(r+1)*m),Math.ceil(m),Math.ceil(m))}
+async function makePoster(s){try{await document.fonts.ready}catch(e){}
+ const k=typeIndex(s),t=T[k],W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
+ ctx.fillStyle='#12352d';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#cfe6dc';ctx.font='500 34px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.textAlign='left';ctx.fillText('思想人格测试 · 10 维 60 题',80,120);
+ drawSeal(ctx,800,70,200,[SEAL[k][0],SEAL[k][1]]);
+ ctx.fillStyle='#a9cbbe';ctx.font='500 40px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.fillText('我的思想人格是',80,300);
+ ctx.fillStyle='#fff';ctx.font='900 132px "Noto Serif SC","Songti SC","STSong","SimSun",serif';ctx.fillText(t[0],72,450);
+ ctx.fillStyle='#e8f1ec';ctx.font='500 42px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';const nl=wrapText(ctx,t[2],80,540,920,62,2);
+ let cy0=540+nl*62+10;ctx.font='700 32px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';let cx=80;combo(k).split('·').forEach(ch=>{ch=ch.trim();const w=ctx.measureText(ch).width+48;ctx.fillStyle='#1d5446';rr(ctx,cx,cy0,w,60,30);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(ch,cx+24,cy0+42);cx+=w+16});
+ const top=cy0+110;ctx.fillStyle='#f6f1e6';const chh=680-(nl-1)*62;rr(ctx,60,top,W-120,chh,36);ctx.fill();
+ const AL=['个人','秩序','平等','传统','理性','进取','性善','本土','科技','稳健'];drawRadar(ctx,W/2,top+chh/2+5,240-(nl-1)*32,s.map(x=>Math.max(.08,(x+12)/24)),AL);
+ ctx.textAlign='left';const ry=top+chh+65;ctx.fillStyle='#a9cbbe';ctx.font='500 32px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.fillText('适合成为',80,ry);ctx.fillStyle='#fff';ctx.font='700 38px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';wrapText(ctx,ROLE[k],80,ry+55,920,50,2);
+ const by=H-290;ctx.strokeStyle='rgba(207,230,220,.25)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(80,by-40);ctx.lineTo(W-80,by-40);ctx.stroke();
+ drawQR(ctx,siteUrl(),80,by,250);
+ ctx.fillStyle='#fff';ctx.font='900 52px "Noto Serif SC","Songti SC","STSong","SimSun",serif';ctx.fillText('你是哪一种？',380,by+80);
+ ctx.fillStyle='#cfe6dc';ctx.font='500 34px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.fillText('扫码测测你的思想人格',380,by+145);ctx.fillText('16 种人格 · 135 位世界人物',380,by+200);
+ return c.toDataURL('image/png')}
+$('poster').onclick=async()=>{const s=dec(location.hash.slice(1))||scores();$('pimg').removeAttribute('src');$('pmodal').classList.remove('hide');const u=await makePoster(s);$('pimg').src=u;$('pdl').href=u};
+$('pclose').onclick=()=>$('pmodal').classList.add('hide');
+$('pdl').onclick=async e=>{if(!(window.claude&&window.claude.use))return;e.preventDefault();
+ try{const dl=await window.claude.use('downloads');if(!dl){$('pdl').classList.add('hide');return}
+  const blob=await (await fetch($('pdl').href)).blob();await dl.save({filename:'思想人格海报.png',data:blob})}
+ catch(err){if(err&&err.code&&!['declined','rate_limited'].includes(err.code))$('pdl').classList.add('hide')}};
+$('pmodal').onclick=e=>{if(e.target.id==='pmodal')$('pmodal').classList.add('hide')};
+
+function boot(d){checkReturn();if(d&&d.a&&d.a.length===Q.length)st=d;else{try{const l=JSON.parse(localStorage.getItem('sxrg'));if(l&&l.a&&l.a.length===Q.length)st=l}catch(e){}}
+const fromHash=dec(location.hash.slice(1));
+if(fromHash){renderResult(fromHash);show('result');return}
+if(st.v==='quiz'){show('quiz');renderQ()}else if(st.v==='result'&&st.a.every(x=>x!==null)){renderResult(scores());show('result')}else{if(st.a.some(x=>x!==null)&&st.a.some(x=>x===null))$('resume').classList.remove('hide');show('home')}}
+window.claude?.hot?.snapshot(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
