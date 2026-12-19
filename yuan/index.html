@@ -112,6 +112,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 18px 40px
     <h1 class="serif">婚前该聊的那些事</h1>
     <p class="sub">钱、房子、父母、孩子……这些话题，<br>测一测，再和 TA 好好聊聊</p>
     <div class="invite hide" id="inviteBanner">💌 TA 邀请你一起测！测完就能看到你们的契合报告</div>
+    <div class="invite hide" id="mmBanner"></div>
     <button class="btn" id="startBtn">开始测试</button>
     <div class="facts"><span><b>45</b>道题</span><span><b>8</b>个维度</span><span><b>8</b>种婚恋观</span><span><b>6</b>分钟</span></div>
   </div></div>
@@ -124,6 +125,15 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 18px 40px
     <p class="note" style="margin-top:18px">本测试不收集任何个人信息，结果只保存在你的浏览器和分享链接里。测试仅供娱乐和自我了解，不是心理诊断。</p>
   </div>
 </section>
+
+<section id="mmpage" class="hide"><div class="wrap" style="padding-top:24px;padding-bottom:40px">
+  <h2 class="serif" style="font-size:32px;margin:0 0 4px">介绍人工作台</h2>
+  <p class="note" style="margin-top:0">为每一对新建一个配对编号，把链接发给第一位朋友。备注只保存在这台设备的浏览器里，不会出现在链接中。</p>
+  <div class="panel"><b>新建配对</b><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><input id="mmNote" placeholder="备注，例如：小王 × 小李（只有你能看到）" style="flex:1;min-width:220px;font:inherit;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><button class="btn" id="mmNew">生成配对链接</button></div><div id="mmNewOut"></div></div>
+  <div class="panel" style="margin-top:12px"><b>收到结果链接？粘贴到这里</b><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><input id="mmPaste" placeholder="粘贴朋友发回来的报告链接" style="flex:1;min-width:220px;font:inherit;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><button class="btn g" id="mmAdd">记录</button></div><p class="note" id="mmMsg" style="margin-bottom:0"></p></div>
+  <div class="sec"><h3>我的配对</h3><div id="mmList"></div></div>
+  <p class="note">提示：A 和 B 打开带编号的链接时，会看到“本次测试由介绍人发起，结果会分享给介绍人”的提示。</p>
+</div></section>
 
 <section id="quiz" class="hide"><div class="wrap">
   <div class="prog"><i id="bar"></i></div>
@@ -148,7 +158,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 18px 40px
   </div>
 </section>
 
-<footer>我爱有 woai.you · 婚前该聊的那些事<br>测试结果仅供娱乐和自我了解，不代表两个人“合不合适”。<br>如果关系中存在暴力或控制，请向信任的人或专业机构求助。</footer>
+<footer>我爱有 woai.you · 婚前该聊的那些事 · <a href="#mm">介绍人入口</a><br>测试结果仅供娱乐和自我了解，不代表两个人“合不合适”。<br>如果关系中存在暴力或控制，请向信任的人或专业机构求助。</footer>
 
 <div id="pmodal" class="hide" role="dialog" aria-label="分享海报"><div class="pbox"><p>长按图片保存，或发送给朋友</p><img id="pimg" alt="分享海报"><div class="row"><a class="btn" id="pdl" download="我爱有缘海报.png" style="padding:10px 22px;font-size:15px">下载海报</a><button id="pclose">关闭</button></div></div></div>
 
@@ -258,14 +268,14 @@ const typeIdx=s=>((s[1]+s[2]>=0)?0:4)+((s[0]+s[6]>=0)?0:2)+((s[7]>=0)?0:1);
 
 /* ===== 状态 ===== */
 const N=Q.length+LQ.length;
-let ans=new Array(N).fill(null),cur=0,inviter=null,llOrder=LQ.map(()=>shuffle([0,1,2,3,4]));
+let ans=new Array(N).fill(null),cur=0,inviter=null,mm=null,llOrder=LQ.map(()=>shuffle([0,1,2,3,4]));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function save(){try{localStorage.setItem('yuan_state',JSON.stringify({ans,cur,inviter}))}catch(e){}}
-function load(){try{const v=JSON.parse(localStorage.getItem('yuan_state')||'null');if(v&&v.ans&&v.ans.length===N){ans=v.ans;cur=v.cur||0;if(!inviter)inviter=v.inviter||null}}catch(e){}}
+function save(){try{localStorage.setItem('yuan_state',JSON.stringify({ans,cur,inviter,mm}))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem('yuan_state')||'null');if(v&&v.ans&&v.ans.length===N){ans=v.ans;cur=v.cur||0;if(!inviter)inviter=v.inviter||null;if(!mm)mm=v.mm||null}}catch(e){}}
 function compute(){const s=new Array(8).fill(0);Q.forEach((q,i)=>{if(ans[i]!=null)s[q[0]]+=q[2]*ans[i]});const cnt=[0,0,0,0,0];LQ.forEach((_,j)=>{const v=ans[Q.length+j];if(v!=null)cnt[v]++});let l=0;cnt.forEach((c,i)=>{if(c>cnt[l])l=i});return{s,l}}
 
 /* ===== 页面切换 ===== */
-function show(id){['intro','quiz','result'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+function show(id){['intro','quiz','result','mmpage'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
 function start(){if(ans.every(a=>a==null))cur=0;show('quiz');renderQ()}
 function renderQ(){
  const i=cur;$('bar').style.width=(i/N*100)+'%';$('qnum').textContent=(i+1)+' / '+N;
@@ -278,13 +288,13 @@ function renderQ(){
  $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.v;save();
   b.classList.add('on');setTimeout(()=>{if(cur<N-1){cur++;save();renderQ()}else finish()},160)})}
 $('back').onclick=()=>{if(cur>0){cur--;save();renderQ()}};
-function reset(){ans=new Array(N).fill(null);cur=0;inviter=null;save();location.hash='';show('intro');$('inviteBanner').classList.add('hide')}
+function reset(){ans=new Array(N).fill(null);cur=0;inviter=null;mm=null;save();location.hash='';show('intro');$('inviteBanner').classList.add('hide');$('mmBanner').classList.add('hide');$('startBtn').textContent='开始测试'}
 $('restart1').onclick=()=>{if(confirm('确定要重新开始吗？'))reset()};
 $('restart2').onclick=reset;
 $('startBtn').onclick=start;
 function finish(){const me=compute(),c=enc(me);
  try{localStorage.setItem('yuan_me',c)}catch(e){}
- if(inviter&&dec(inviter))location.hash='c='+inviter+'.'+c;else location.hash='r='+c;
+ const ms=mm?'&m='+mm:'';if(inviter&&dec(inviter))location.hash='c='+inviter+'.'+c+ms;else location.hash='r='+c+ms;
  route()}
 
 /* ===== 雷达 ===== */
@@ -315,14 +325,14 @@ function renderSolo(me,isInvitee){const k=typeIdx(me.s),t=T[k];
  <div class="sec"><h3>你最在意的 3 件事</h3><div class="panel"><div class="top3">${tp.map(i=>`<span>${DIMS[i][0]}：${lean(me.s[i],DIMS[i])}</span>`).join('')}</div><p class="note" style="margin-bottom:0">这几件事你的态度最鲜明，将来遇到 TA，最好先聊这几件。</p></div></div>
  <div class="sec"><h3>你接收爱的方式：${LLN[me.l]}</h3><div class="panel"><p style="margin:0">${LLTIP[me.l]}</p><p class="note" style="margin-bottom:0">把这一条转给 TA，比暗示一百次都管用。</p></div></div>
  <div class="sec"><h3>先从这几张对话卡聊起</h3>${tp.map(i=>CARDS.find(c=>c[0]===i&&c[2])||CARDS.find(c=>c[0]===i)).map(cardHTML).join('')}</div>`;
- const code=enc(me),inv=SITE+'#i='+code;
- $('shareBox').innerHTML=`<b>💌 邀请 TA 一起测</b><p style="margin:6px 0 10px">把下面的链接发给你的伴侣、暧昧对象或好朋友。TA 测完后，你们会看到同一份契合报告。</p><div class="acts" style="margin-top:0"><button class="btn" id="copyInv">复制邀请链接</button></div><p class="note" style="margin-bottom:0">链接里只包含你在 8 个维度上的总体倾向，不包含每道题的答案。</p>`;
- $('copyInv').onclick=()=>copy('我刚测了《婚前该聊的那些事》，我是「'+t[0]+'」。你也来测测，看看我们哪里合拍、哪里需要聊聊：'+inv,'邀请链接已复制，去发给 TA 吧');
- renderShop(me.l,null);posterData={mode:'solo',me}}
+ const code=enc(me),inv=SITE+'#i='+code+(mm?'&m='+mm:'');
+ $('shareBox').innerHTML=`<b>💌 邀请 TA 一起测</b><p style="margin:6px 0 10px">把下面的链接发给你的伴侣、暧昧对象或好朋友。TA 测完后，你们会看到同一份契合报告。</p><div class="acts" style="margin-top:0"><button class="btn" id="copyInv">复制邀请链接</button></div><p class="note" style="margin-bottom:0">链接里只包含你在 8 个维度上的总体倾向，不包含每道题的答案。</p>`+(mm?mmBox(SITE+'#r='+code+'&m='+mm,'我测完了《婚前该聊的那些事》（配对 '+mm+'），我是「'+t[0]+'」：'):'');
+ mmBind();$('copyInv').onclick=()=>copy('我刚测了《婚前该聊的那些事》，我是「'+t[0]+'」。你也来测测，看看我们哪里合拍、哪里需要聊聊：'+inv,'邀请链接已复制，去发给 TA 吧');
+ renderShop(me.l,null);posterData={mode:'solo',me,mm}}
 
 function renderCouple(a,b){const ka=typeIdx(a.s),kb=typeIdx(b.s),p=compat(a.s,b.s);
  $('rkicker').textContent='我们的契合报告';$('rseal').innerHTML=sealHTML('有缘');$('rname').innerHTML='<span style="white-space:nowrap">'+esc(T[ka][0])+' ×</span> <span style="white-space:nowrap">'+esc(T[kb][0])+'</span>';$('rname').style.fontSize='clamp(28px,6.5vw,40px)';$('rline').textContent='契合度 '+p+'% · '+compatLabel(p);
- $('rchips').innerHTML=`<span class="chip" style="background:#cf3b26">邀请人：${T[ka][0]}</span><span class="chip">受邀人：${T[kb][0]}</span>`;
+ $('rchips').innerHTML=(mm?`<span class="chip" style="background:#f6d27a;color:#12352d">配对编号 ${mm}</span>`:'')+`<span class="chip" style="background:#cf3b26">邀请人：${T[ka][0]}</span><span class="chip">受邀人：${T[kb][0]}</span>`;
  const st=DIMS.map((d,i)=>{const diff=Math.abs(a.s[i]-b.s[i]);return[i,diff,status(i,diff)]});
  const talk=st.filter(x=>x[2][0]==='bad').sort((x,y)=>y[1]-x[1]),good=st.filter(x=>x[2][0]==='ok');
  let cards=talk.flatMap(x=>CARDS.filter(c=>c[0]===x[0]&&!c[2]).slice(0,2));if(!cards.length)cards=CARDS.filter(c=>c[2]).slice(0,4);
@@ -334,11 +344,11 @@ function renderCouple(a,b){const ka=typeIdx(a.s),kb=typeIdx(b.s),p=compat(a.s,b.
  <div class="sec"><h3>你们的对话卡</h3><p class="note" style="margin-top:-6px">找个轻松的时候，一人抽一张，轮流回答。</p>${cards.map(cardHTML).join('')}</div>
  <div class="sec"><h3>你们接收爱的方式</h3><div class="two"><div class="panel"><b>邀请人：${LLN[a.l]}</b><p style="margin:4px 0 0">${LLTIP[a.l]}</p></div><div class="panel"><b>受邀人：${LLN[b.l]}</b><p style="margin:4px 0 0">${LLTIP[b.l]}</p></div></div></div>`;
  $('soloBlock').innerHTML=`<div class="sec"><h3>各自的婚恋观</h3><div class="two">${[ka,kb].map((k,j)=>`<div class="panel"><small class="note">${j?'受邀人':'邀请人'}</small><div style="display:flex;gap:12px;align-items:center;margin:6px 0"><div class="seal serif" style="width:56px;height:56px;font-size:17px">${sealHTML(T[k][1])}</div><b class="serif" style="font-size:22px">${T[k][0]}</b></div><p style="margin:0;color:var(--mute)">${T[k][3]}</p></div>`).join('')}</div></div>`;
- const link=SITE+'#c='+enc(a)+'.'+enc(b);
- $('shareBox').innerHTML=`<b>📮 把报告发给 TA</b><p style="margin:6px 0 10px">复制下面的链接，TA 打开就能看到同一份报告。</p><div class="acts" style="margin-top:0"><button class="btn" id="copyRep">复制报告链接</button><a class="btn ghost" href="${SITE}#r=${enc(b)}" id="mine">只看我自己的结果</a></div>`;
+ const link=SITE+'#c='+enc(a)+'.'+enc(b)+(mm?'&m='+mm:'');
+ $('shareBox').innerHTML=`<b>📮 把报告发给 TA</b><p style="margin:6px 0 10px">复制下面的链接，TA 打开就能看到同一份报告。</p><div class="acts" style="margin-top:0"><button class="btn" id="copyRep">复制报告链接</button><a class="btn ghost" href="${SITE}#r=${enc(b)}" id="mine">只看我自己的结果</a></div>`+(mm?mmBox(link,'我们的配对报告出来了（'+mm+'），契合度 '+p+'%：'):'');mmBind();
  $('copyRep').onclick=()=>copy('我们的《婚前该聊的那些事》契合报告出来了：契合度 '+p+'%。快来看看：'+link,'报告链接已复制');
- $('mine').onclick=e=>{e.preventDefault();location.hash='r='+enc(b);route()};
- renderShop(b.l,a.l);posterData={mode:'couple',a,b,p}}
+ $('mine').onclick=e=>{e.preventDefault();location.hash='r='+enc(b)+(mm?'&m='+mm:'');route()};
+ renderShop(b.l,a.l);posterData={mode:'couple',a,b,p,mm}}
 
 function renderShop(myL,taL){const gl=taL==null?myL:taL,g=LLGIFT[gl];
  $('rshop').innerHTML=[
@@ -368,7 +378,7 @@ function cRadar(c,cx,cy,R,sets){const n=8,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math
 function cQR(c,text,x,y,size){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=size/(n+2);c.fillStyle='#fff';c.fillRect(x,y,size,size);c.fillStyle='#12352d';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(Math.floor(x+(k+1)*m),Math.floor(y+(r+1)*m),Math.ceil(m),Math.ceil(m))}
 async function makePoster(){try{await document.fonts.ready}catch(e){}
  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const d=posterData;
- c.fillStyle='#12352d';c.fillRect(0,0,W,H);c.fillStyle='#cfe6dc';c.font=`500 34px ${SANS}`;c.fillText('我爱有缘 · 婚前该聊的那些事',80,120);
+ c.fillStyle='#12352d';c.fillRect(0,0,W,H);c.fillStyle='#cfe6dc';c.font=`500 34px ${SANS}`;c.fillText('我爱有缘 · 婚前该聊的那些事',80,120);if(d.mm){c.fillStyle='#f6d27a';c.font=`700 32px ${SANS}`;c.fillText('配对编号 '+d.mm,80,175)}
  if(d.mode==='solo'){const t=T[typeIdx(d.me.s)];cSeal(c,800,70,200,t[1]);
   c.fillStyle='#a9cbbe';c.font=`500 40px ${SANS}`;c.fillText('我的婚恋观是',80,310);
   c.fillStyle='#fff';c.font=`900 128px ${SERIF}`;c.fillText(t[0],72,455);
@@ -393,13 +403,41 @@ $('pclose').onclick=()=>$('pmodal').classList.add('hide');
 $('pmodal').onclick=e=>{if(e.target.id==='pmodal')$('pmodal').classList.add('hide')};
 
 /* ===== 路由 ===== */
-function route(){const h=location.hash.slice(1);let m;
- if((m=h.match(/^c=([a-u]{8}[0-4])\.([a-u]{8}[0-4])$/))){const a=dec(m[1]),b=dec(m[2]);renderCouple(a,b);show('result');return}
- if((m=h.match(/^r=([a-u]{8}[0-4])$/))){renderSolo(dec(m[1]));show('result');return}
- if((m=h.match(/^i=([a-u]{8}[0-4])$/))){inviter=m[1];ans=new Array(N).fill(null);cur=0;save();$('inviteBanner').classList.remove('hide');$('startBtn').textContent='接受邀请，开始测试';show('intro');return}
+function route(){const h=location.hash.slice(1);
+ if(h==='mm'){renderMM();show('mmpage');return}
+ const q=new URLSearchParams(h),m=q.get('m');mm=(m&&/^M\d{4}$/.test(m))?m:null;
+ const cc=q.get('c'),r=q.get('r'),i=q.get('i');let mt;
+ if(cc&&(mt=cc.match(/^([a-u]{8}[0-4])\.([a-u]{8}[0-4])$/))){renderCouple(dec(mt[1]),dec(mt[2]));show('result');return}
+ if(r&&dec(r)){renderSolo(dec(r));show('result');return}
+ $('mmBanner').classList.toggle('hide',!mm);if(mm)$('mmBanner').textContent='🤝 本次测试由介绍人发起（配对编号 '+mm+'），测完后结果会分享给介绍人。';
+ if(i&&dec(i)){inviter=i;ans=new Array(N).fill(null);cur=0;save();$('inviteBanner').classList.remove('hide');$('startBtn').textContent='接受邀请，开始测试';show('intro');return}
+ if(mm&&!i){const keep=mm;load();if(mm!==keep||inviter){ans=new Array(N).fill(null);cur=0;inviter=null}mm=keep;save();$('startBtn').textContent='开始测试';show('intro');return}
  load();if(inviter)$('inviteBanner').classList.remove('hide');
+ if(mm){$('mmBanner').classList.remove('hide');$('mmBanner').textContent='🤝 本次测试由介绍人发起（配对编号 '+mm+'），测完后结果会分享给介绍人。'}
  if(ans.some(a=>a!=null)&&ans.some(a=>a==null))$('startBtn').textContent='继续答题（已答 '+ans.filter(a=>a!=null).length+' 题）';
  show('intro')}
+
+/* ===== 介绍人 ===== */
+function mmBox(link,text){return `<div style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)"><b>🤝 发给介绍人</b><p style="margin:6px 0 10px">这次测试由介绍人发起（编号 ${mm}），把结果发回给 TA 吧。</p><button class="btn g" id="toMM" data-l="${esc(link)}" data-t="${esc(text)}">复制结果，发给介绍人</button></div>`}
+function mmBind(){const b=$('toMM');if(b)b.onclick=()=>copy(b.dataset.t+b.dataset.l,'已复制，发给介绍人吧')}
+function mmLoad(){try{return JSON.parse(localStorage.getItem('yuan_mm')||'null')||{next:1,pairs:[]}}catch(e){return{next:1,pairs:[]}}}
+function mmSave(d){try{localStorage.setItem('yuan_mm',JSON.stringify(d))}catch(e){}}
+function mmFind(d,id){let p=d.pairs.find(x=>x.id===id);if(!p){p={id,note:'',created:Date.now()};d.pairs.push(p);const n=+id.slice(1);if(n>=d.next)d.next=n+1}return p}
+function renderMM(){const d=mmLoad();
+ $('mmList').innerHTML=d.pairs.length?d.pairs.slice().sort((x,y)=>y.id.localeCompare(x.id)).map(p=>{const st=p.c?`<span class="tag ok">报告已出 · ${p.score}%</span>`:p.a?'<span class="tag mid">A 已测完</span>':'<span class="tag" style="background:var(--mute)">等待 A 开始</span>';
+  const ab=p.c?p.c.split('.'):null,names=ab?T[typeIdx(dec(ab[0]).s)][0]+' × '+T[typeIdx(dec(ab[1]).s)][0]:p.a?T[typeIdx(dec(p.a).s)][0]+' × ?':'';
+  return `<div class="panel" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b style="font-size:20px">${p.id}</b>${st}</div><p style="margin:6px 0">${esc(p.note||'（无备注）')}</p>${names?`<p class="note" style="margin:0 0 8px">${names}</p>`:''}<div class="acts" style="margin-top:6px"><button class="btn ghost" data-act="copyA" data-id="${p.id}" style="padding:8px 16px;font-size:15px">复制给 A 的链接</button>${p.c?`<a class="btn g" href="#c=${p.c}&m=${p.id}" style="padding:8px 16px;font-size:15px">查看报告</a>`:''}<button class="btn ghost" data-act="del" data-id="${p.id}" style="padding:8px 16px;font-size:15px">删除</button></div></div>`}).join(''):'<p class="note">还没有配对，先新建一个吧。</p>';
+ $('mmList').querySelectorAll('button[data-act]').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(b.dataset.act==='copyA')copy(mmInvite(id),'给 A 的链接已复制');else if(confirm('删除配对 '+id+'？这只会删除你这台设备上的记录。')){const d2=mmLoad();d2.pairs=d2.pairs.filter(x=>x.id!==id);mmSave(d2);renderMM()}})}
+function mmInvite(id){return '朋友推荐你测一测《婚前该聊的那些事》，看看你的婚恋观是哪一种（介绍人编号 '+id+'）：'+SITE+'#m='+id}
+$('mmNew').onclick=()=>{const d=mmLoad(),id='M'+String(d.next).padStart(4,'0');d.next++;d.pairs.push({id,note:$('mmNote').value.trim().slice(0,60),created:Date.now()});mmSave(d);$('mmNote').value='';
+ $('mmNewOut').innerHTML=`<div class="dcard" style="margin-top:12px"><small>已生成 ${id}</small>${esc(SITE+'#m='+id)}</div><button class="btn" id="mmCopyNew">复制链接，发给第一位朋友</button>`;$('mmCopyNew').onclick=()=>copy(mmInvite(id),'已复制，发给 A 吧');renderMM()};
+$('mmAdd').onclick=()=>{const v=$('mmPaste').value,hi=v.indexOf('#');if(hi<0){$('mmMsg').textContent='没有找到结果信息，请粘贴完整链接。';return}
+ const q=new URLSearchParams(v.slice(hi+1).trim()),m=q.get('m');if(!m||!/^M\d{4}$/.test(m)){$('mmMsg').textContent='这个链接里没有配对编号。';return}
+ const d=mmLoad(),p=mmFind(d,m),cc=q.get('c'),r=q.get('r');let mt;
+ if(cc&&(mt=cc.match(/^([a-u]{8}[0-4])\.([a-u]{8}[0-4])$/))){p.c=cc;p.a=mt[1];p.score=compat(dec(mt[1]).s,dec(mt[2]).s);$('mmMsg').textContent=m+' 的报告已记录：契合度 '+p.score+'%。'}
+ else if(r&&dec(r)){p.a=p.a||r;$('mmMsg').textContent=m+' 已记录一位朋友的结果，等待另一位。'}
+ else{$('mmMsg').textContent='没有识别出结果，请检查链接。';return}
+ mmSave(d);$('mmPaste').value='';renderMM()};
 window.addEventListener('hashchange',route);
 route();
 </script>
