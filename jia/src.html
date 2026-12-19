@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>测测看，你有多想家 · 我爱有家</title>
+<meta name="description" content="20 道题，3 分钟，测出你的想家指数，看看你最想念家里的什么。">
+<meta property="og:title" content="测测看，你有多想家">
+<meta property="og:description" content="20 道题，测出你的想家指数和最想念的东西。">
+<link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#0e1513);--ink:light-dark(#1b2420,#e9efeb);--mute:light-dark(#5f6b66,#9fb0a8);--card:light-dark(#fff,#16211d);--line:light-dark(#e6e0d6,#24322d);--g:#12352d;--g2:#1d5446;--red:#cf3b26;--gold:#f2c14e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+a{color:inherit}
+.hide{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header.top{background:var(--g);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 18px}
+header.top a{color:#cfe6dc;text-decoration:none;font-size:15px}
+header.top b{font-size:17px;letter-spacing:.04em}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;text-align:center}
+.btn.g{background:var(--g)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--g);color:#fff;padding:40px 0 70px;text-align:center;position:relative;overflow:hidden}
+.hero .moon{position:absolute;right:8%;top:26px;width:70px;height:70px;border-radius:50%;background:var(--gold);box-shadow:0 0 50px rgba(242,193,78,.5);opacity:.9}
+.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;font-size:26px;line-height:1.05;transform:rotate(-4deg);box-shadow:inset 0 0 0 4px var(--red),inset 0 0 0 7px #fff;flex:none}
+.hero h1{font-size:clamp(32px,8vw,52px);margin:18px 0 4px;line-height:1.25;position:relative}
+.hero .sub{color:#cfe6dc;margin:0 0 20px;font-size:18px}
+.cd{display:inline-block;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 18px;margin:0 0 20px;color:#fff;font-size:16px}
+.cd b{color:var(--gold);font-size:24px;margin:0 4px}
+.facts{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#cfe6dc;font-size:15px;margin:18px 0 0}
+.facts b{color:#fff;font-size:20px;display:block}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:-40px auto 0;position:relative}
+.c3{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.c3 b{display:block;font-size:17px;margin-bottom:4px}
+.c3 p{margin:0;color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:14px}
+#quiz{padding:24px 0 60px}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin:10px 0 18px}
+.qtext{font-size:clamp(21px,5vw,26px);font-weight:700;line-height:1.55;margin:0 0 22px;min-height:3em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;text-align:left;cursor:pointer;transition:border-color .15s}
+.opt:hover{border-color:var(--g2)}
+.opt.on{border-color:var(--red);background:light-dark(#fff1ee,#2a1714)}
+.qnav{display:flex;justify-content:space-between;margin-top:20px}
+.qnav button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;padding:8px 0}
+#result{padding-bottom:50px}
+.rhead{background:var(--g);color:#fff;padding:30px 0 40px;text-align:center;position:relative;overflow:hidden}
+.rhead small{color:#a9cbbe;font-size:15px}
+.big{font-size:clamp(76px,22vw,120px);font-weight:900;line-height:1;color:var(--gold);margin:6px 0}
+.big span{font-size:.4em}
+.meter{max-width:420px;height:12px;border-radius:8px;background:rgba(255,255,255,.15);margin:8px auto 18px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#f2c14e,#cf3b26);border-radius:8px;width:0;transition:width 1.2s ease}
+.lv{display:flex;gap:16px;align-items:center;justify-content:center;text-align:left}
+.lv h2{font-size:clamp(28px,7vw,40px);margin:0;line-height:1.25}
+.lv p{margin:2px 0 0;color:#e3efe9;font-size:17px}
+.sec{margin-top:26px}
+.sec h3{font-size:22px;margin:0 0 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel p{margin:0 0 8px}
+.warm{background:light-dark(#fff8e6,#262012);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:500}
+.miss{display:flex;gap:16px;align-items:flex-start}
+.miss .seal{width:70px;height:70px;font-size:22px}
+.miss b{font-size:22px}
+.miss p{margin:4px 0 0;color:var(--mute)}
+.mbars .b{display:grid;grid-template-columns:96px 1fr 26px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.mbars .t{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.mbars .t i{display:block;height:100%;background:var(--g2);border-radius:6px}
+.mbars .b.top .t i{background:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.share{background:light-dark(#fff3e8,#2a1d12);border-radius:18px;padding:18px}
+.share b{font-size:18px}
+.share p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.rec-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rec-top h3{margin:0}
+.seg{display:inline-flex;border-radius:999px;background:var(--line);padding:3px}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--card);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item .pic{background:linear-gradient(160deg,light-dark(#f6eee0,#22302a),light-dark(#efdcc4,#1a2621));height:110px;display:flex;align-items:center;justify-content:center;font-size:54px}
+.item .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item .k{font-size:12px;font-weight:700;color:var(--red)}
+.item b{font-size:16px}
+.item p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.item .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.item .go{border:0;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;background:var(--g);color:#fff;text-decoration:none;cursor:pointer}
+.item .go.soon{background:var(--line);color:var(--mute);cursor:default}
+.ad{font-size:12px;color:var(--mute);margin-top:10px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 18px 40px;line-height:1.8}
+#pmodal{position:fixed;inset:0;background:rgba(6,18,15,.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.pbox{max-width:420px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pbox img{width:100%;max-height:72vh;object-fit:contain;border-radius:14px;background:#12352d;min-height:200px}
+.pbox p{color:#cfe6dc;margin:0}
+.pbox .row{display:flex;gap:10px}
+.pbox .row button{background:#fff;color:#12352d;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#12352d;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:60;max-width:90vw}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/">← 我爱有</a><b class="serif">我爱有家</b></div></header>
+
+<section id="intro">
+  <div class="hero"><div class="moon" aria-hidden="true"></div><div class="wrap">
+    <div class="seal serif"><span>有</span><span>家</span></div>
+    <h1 class="serif">测测看，你有多想家</h1>
+    <p class="sub">一碗面、一句乡音、一通电话……<br>测出你的想家指数</p>
+    <div class="cd" id="cdIntro"></div><br>
+    <button class="btn" id="startBtn">开始测试</button>
+    <div class="facts"><span><b>20</b>道题</span><span><b>3</b>分钟</span><span><b>5</b>种想家等级</span></div>
+  </div></div>
+  <div class="wrap">
+    <div class="cards3">
+      <div class="c3"><b>🏮 想家指数</b><p>从 0 到 100，看看你是“自在远行人”，还是“一碗面就能红了眼”。</p></div>
+      <div class="c3"><b>🍜 最想念什么</b><p>家乡的味道、爸妈、老街、年味、童年，还是回家的那份安心？</p></div>
+      <div class="c3"><b>📮 发给爸妈</b><p>测完一键复制，发到家族群，告诉他们你有多想家。</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">本测试不收集任何个人信息，结果只保存在你的浏览器和分享链接里。测试仅供娱乐，不是心理评估。</p>
+  </div>
+</section>
+
+<section id="quiz" class="hide"><div class="wrap">
+  <div class="prog"><i id="bar"></i></div>
+  <div class="qmeta"><span id="qpart"></span><span id="qnum"></span></div>
+  <p class="qtext serif" id="qtext"></p>
+  <div class="opts" id="opts"></div>
+  <div class="qnav"><button id="prevBtn">← 上一题</button><button id="restartBtn">重新开始</button></div>
+</div></section>
+
+<section id="result" class="hide">
+  <div class="rhead"><div class="wrap">
+    <small id="rWho">我的想家指数</small>
+    <div class="big serif" id="rScore">0<span>%</span></div>
+    <div class="meter"><i id="rMeter"></i></div>
+    <div class="lv"><div class="seal serif" id="rSeal"></div><div><h2 class="serif" id="rLevel"></h2><p id="rLine"></p></div></div>
+  </div></div>
+  <div class="wrap">
+    <div class="sec"><div class="panel"><p id="rDesc"></p><div class="warm" id="rWarm"></div></div></div>
+
+    <div class="sec"><h3>你最想念的是</h3>
+      <div class="panel"><div id="rMiss"></div><div class="mbars" id="rBars" style="margin-top:14px"></div></div>
+    </div>
+
+    <div class="sec"><div class="share">
+      <b>📮 发给爸妈，或发到家族群</b>
+      <p id="cdResult"></p>
+      <div class="acts"><button class="btn" id="toParents">复制给爸妈的话</button><button class="btn g" id="poster">生成分享海报</button><button class="btn ghost" id="toFriends">邀请朋友也测</button></div>
+    </div></div>
+
+    <div class="sec">
+      <div class="rec-top"><h3>为你推荐</h3><div class="seg" role="group" aria-label="购物地区"><button data-r="cn" class="on">我在国内</button><button data-r="os">我在海外</button></div></div>
+      <div class="shop" id="rShop"></div>
+      <p class="ad">以上推荐含推广链接（广告）。通过链接购买，我们可能获得少量佣金，不影响你的价格。</p>
+    </div>
+
+    <div class="sec panel" style="text-align:center">
+      <p style="margin:0 0 4px">如果今年回不了家，或者家已经不在原来的地方，</p>
+      <p style="margin:0 0 14px">也请照顾好自己，你在的地方也值得被好好对待。</p>
+      <button class="btn ghost" id="againBtn">再测一次</button> <a class="btn ghost" href="/">看看其他测试</a>
+    </div>
+  </div>
+</section>
+
+<footer>我爱有家 · woai.you · 一个兴趣项目 · 测试结果仅供娱乐<br>本测试不收集任何个人信息</footer>
+
+<div id="pmodal" class="hide" role="dialog" aria-label="分享海报"><div class="pbox"><p>长按图片保存，或发送给朋友</p><img id="pimg" alt="分享海报"><div class="row"><a class="btn" id="pdl" download="我的想家指数.png" style="padding:10px 22px;font-size:15px">下载海报</a><button id="pclose">关闭</button></div></div></div>
+
+<script>/*QRLIB*/</script>
+<script>
+const SITE='https://woai.you/jia/';
+// 除夕 2027-02-05 00:00 北京时间
+const EVE=Date.UTC(2027,1,4,16,0,0), FEST_END=Date.UTC(2027,1,13,16,0,0);
+const AMAZON='https://www.amazon.de'; // 海外默认站点，可改为 amazon.com
+
+// 想家程度题：[题目, 正向1/反向-1]
+const Q=[
+['刷到家乡美食的视频，我会停下来看很久。',1],
+['在外面听到家乡话，我会忍不住多看说话的人两眼。',1],
+['我经常和家里人打电话或视频。',1],
+['在外面受了委屈，第一个想到的是家。',1],
+['我已经开始盘算今年什么时候回家了。',1],
+['一个人生活久了，我已经很少想家了。',-1],
+['家里寄来的东西，我会舍不得一下子吃完、用完。',1],
+['看到别人晒年夜饭，我会有点羡慕。',1],
+['在现在的城市，我已经有了“家”的感觉。',-1],
+['我手机里存着不少老家的照片。',1],
+['下雨或生病的时候，会特别想家。',1],
+['回家对我来说，压力比期待更多。',-1],
+['我会在网上买家乡的特产或零食。',1],
+['如果明天就能回家，我现在就想收拾行李。',1]];
+const LK=[['非常同意',2],['比较同意',1],['说不清',0],['不太同意',-1],['完全不同意',-2]];
+
+// 最想念的类型
+const TY=[
+{n:'家乡的味道',s:'乡味',e:'🍜',d:'你的想家，是从胃开始的。外面的饭再好吃，也替代不了家里那一口。'},
+{n:'爸妈和家人',s:'亲人',e:'👨‍👩‍👧',d:'你最想的是那几个人：爸妈的唠叨、家人的笑声，是你在外面最缺的东西。'},
+{n:'老家的街巷',s:'故里',e:'🏘️',d:'你想念的是那个地方：熟悉的街、老房子、楼下的小店，哪怕它已经变了样。'},
+{n:'年味和团圆',s:'年味',e:'🧧',d:'你最想念的，是一家人团团圆圆的那几天：年夜饭、春联、零点的鞭炮。'},
+{n:'童年的自己',s:'童年',e:'🪁',d:'你想念的也许不只是家，还有在家里无忧无虑的那个自己。'},
+{n:'回家的安心',s:'安心',e:'🛏️',d:'对你来说，家就是可以彻底放松的地方，回家就能睡个安稳觉。'}];
+
+// 情景题：每个选项按 TY 顺序
+const S=[
+['闭上眼睛想到“家”，最先浮现的是……',['妈妈做的那道拿手菜','爸妈在门口等你的样子','老家楼下那条熟悉的街','除夕夜一家人围着桌子','小时候在院子里疯跑的自己','自己房间里那张床']],
+['回到家的第一件事，你最想……',['去吃那家惦记了一年的老店','陪爸妈坐下来好好说说话','出门在老街上随便走走','帮忙贴春联、置办年货','翻出小时候的旧物','往床上一躺，什么都不想']],
+['哪句话最戳你？',['外面的饭再好吃，也不是那个味儿','爸妈的头发又白了一些','老房子拆了，街也变了样','长大以后，年味好像淡了','好想回到不用长大的时候','只有在家，才能睡个安稳觉']],
+['离开家时，你最想带走……',['一大包家乡特产','爸妈塞给你的东西，再多也拿着','一张老家的照片','一副家里剩下的春联','一件小时候的玩意儿','家里的那份安心，最好能打包']],
+['一个人在外，最难熬的时刻是……',['外卖吃到想哭的时候','生病时没人递一杯热水','走在陌生的街上，没人认识你','别人都回家过年了','想起小时候的无忧无虑','累了一天，回到一个人的出租屋']],
+['如果给“家”配一个声音，你会选……',['锅里滋啦作响的炒菜声','爸妈在电话那头的唠叨','老家街头的叫卖声','零点的鞭炮和春晚倒计时','小时候放学的铃声','回到家关上门那一刻的安静']]];
+
+const LV=[
+{max:20,n:'自在远行人',s:'远行',l:'家在心里，脚在远方。',d:'你已经在外面安下了心，很少被想家的情绪打扰。这不代表你不爱家，只是你把牵挂放在了心底。',w:'偶尔给家里打个电话吧，你过得好，就是他们最想听的消息。'},
+{max:40,n:'偶尔回望的候鸟',s:'候鸟',l:'大多数时候很自在，偶尔会回头望一望。',d:'你适应得不错，只在某些时刻——一道菜、一句乡音——会突然想起家。',w:'把那一刻的想念说出口，发给家人一句“想你们了”。'},
+{max:60,n:'牵着线的风筝',s:'风筝',l:'飞得再远，线的那头还是家。',d:'你在外面努力生活，但心里一直有根线连着家，逢年过节尤其明显。',w:'今年早点把回家的票买好，让线那头的人也安心。'},
+{max:80,n:'归心似箭的游子',s:'游子',l:'人在外地，心早就在回家的路上了。',d:'你对家的想念很具体：想念那口饭、那个人、那张床。你已经在数着回家的日子。',w:'离除夕不远了，再坚持一下，家里的灯一直为你亮着。'},
+{max:100,n:'一碗面就能红了眼',s:'想家',l:'一碗家乡面，就能让你红了眼眶。',d:'你的想家指数爆表了！家的一切对你来说都格外珍贵，哪怕一个声音都能勾起回忆。',w:'想家不丢人。今天就给家里打个视频，或者给自己做一顿家乡菜。'}];
+
+// 推荐商品：jd / tb / tbCode（淘口令）/ am 填推广链接；留空则跳平台搜索页
+const SHOP=[
+{id:'P01',t:0,e:'🎁',n:'家乡特产礼盒',p:'把家乡的味道寄到身边',kw:'家乡特产礼盒',cn:['jd','tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P02',t:0,e:'🍜',n:'地方速食',p:'在出租屋也能做一碗家乡面',kw:'地方特色速食面',cn:['tb','jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P03',t:1,e:'💆',n:'颈椎按摩仪',p:'过年给爸妈带一份暖心礼',kw:'颈椎按摩仪 父母礼物',cn:['jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P04',t:1,e:'📺',n:'带屏智能音箱',p:'离得远，就多看看彼此',kw:'带屏智能音箱 视频通话',cn:['jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P05',t:2,e:'🖼️',n:'照片冲印与相框',p:'把老家的样子挂在墙上',kw:'照片冲印 相框',cn:['tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P06',t:2,e:'📷',n:'拍立得',p:'给老家拍一组好照片',kw:'拍立得相机',cn:['jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P07',t:3,e:'🥜',n:'年货坚果礼盒',p:'年货一次备齐',kw:'年货坚果礼盒',cn:['jd','tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P08',t:3,e:'🧧',n:'春联福字套装',p:'在哪儿都要贴上福字',kw:'春联福字套装',cn:['tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P09',t:4,e:'🍬',n:'怀旧零食大礼包',p:'一口回到小时候',kw:'怀旧零食大礼包',cn:['tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P10',t:5,e:'🕯️',n:'香薰与暖光台灯',p:'把出租屋布置得像个家',kw:'香薰 暖光台灯',cn:['tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P11',t:5,e:'🛌',n:'乳胶枕与四件套',p:'睡个安稳觉',kw:'乳胶枕 四件套',cn:['jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P12',t:'hi',e:'🧳',n:'行李箱与 U 型颈枕',p:'回家路上更舒服',kw:'行李箱',cn:['jd'],jd:'',tb:'',tbCode:'',am:''}];
+const BOOKS=[['汪曾祺谈吃的散文','汪曾祺 谈吃'],['目送','目送 龙应台'],['呐喊（收录《故乡》）','鲁迅 呐喊'],['冯骥才写年俗的散文','冯骥才 年俗'],['城南旧事','城南旧事 林海音'],['我与地坛','我与地坛 史铁生']];
+
+const $=id=>document.getElementById(id);
+let st={i:0,a:[]}; // a: 前 14 题存分数，后 6 题存类型序号
+let region='cn', R=null, sOrder=[];
+try{region=localStorage.getItem('jia_region')||'cn'}catch(e){}
+
+function daysToEve(){return Math.ceil((EVE-Date.now())/864e5)}
+function cdText(){const d=daysToEve();if(d>0)return['距离除夕还有',d,'天'];if(Date.now()<FEST_END)return['','新春快乐',''];return null}
+function renderCD(el,suffix){const c=cdText();if(!c){el.classList.add('hide');return}el.innerHTML=c[1]==='新春快乐'?'🧨 新春快乐，回家了吗？':c[0]+'<b>'+c[1]+'</b>'+c[2]+(suffix||'')}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){['intro','quiz','result'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+function save(){try{localStorage.setItem('jia_state',JSON.stringify({st,sOrder}))}catch(e){}}
+
+function start(){st={i:0,a:[]};sOrder=S.map(s=>shuffle([0,1,2,3,4,5]));save();show('quiz');renderQ()}
+function renderQ(){
+  const i=st.i,N=Q.length+S.length;
+  $('bar').style.width=(i/N*100)+'%';
+  $('qnum').textContent=(i+1)+' / '+N;
+  const o=$('opts');o.innerHTML='';
+  if(i<Q.length){
+    $('qpart').textContent='第一部分 · 你有多想家';
+    $('qtext').textContent=Q[i][0];
+    LK.forEach(([t,v])=>{const b=document.createElement('button');b.className='opt'+(st.a[i]===v?' on':'');b.textContent=t;b.onclick=()=>pick(v);o.appendChild(b)});
+  }else{
+    const k=i-Q.length;
+    $('qpart').textContent='第二部分 · 你最想念什么';
+    $('qtext').textContent=S[k][0];
+    sOrder[k].forEach(t=>{const b=document.createElement('button');b.className='opt'+(st.a[i]===t?' on':'');b.textContent=S[k][1][t];b.onclick=()=>pick(t);o.appendChild(b)});
+  }
+  $('prevBtn').style.visibility=i?'visible':'hidden';
+}
+function pick(v){st.a[st.i]=v;st.i++;save();if(st.i>=Q.length+S.length)finish();else renderQ()}
+function finish(){
+  let sum=0;Q.forEach((q,i)=>sum+=st.a[i]*q[1]);
+  const idx=Math.round((sum+28)/56*100);
+  const cnt=[0,0,0,0,0,0];for(let k=0;k<S.length;k++)cnt[st.a[Q.length+k]]++;
+  const code=encode(idx,cnt);try{localStorage.setItem('jia_mine',code)}catch(e){}
+  st={i:0,a:[]};save();location.hash='r='+code;
+}
+// 编码：两位指数(00-99, 100记为 A0)+ 6 个类型计数(0-6)
+function encode(idx,cnt){return (idx>=100?'A0':String(idx).padStart(2,'0'))+cnt.join('')}
+function decode(c){
+  if(!/^(\d\d|A0)[0-6]{6}$/.test(c))return null;
+  const idx=c.slice(0,2)==='A0'?100:+c.slice(0,2);
+  const cnt=c.slice(2).split('').map(Number);
+  if(cnt.reduce((a,b)=>a+b,0)!==S.length)return null;
+  return{idx,cnt,code:c};
+}
+function topTypes(cnt){const m=Math.max(...cnt);return cnt.map((v,i)=>[v,i]).filter(x=>x[0]===m).map(x=>x[1]).slice(0,2)}
+function level(idx){return LV.find(l=>idx<=l.max)}
+
+function renderResult(r,own){
+  R=r;const L=level(r.idx),tops=topTypes(r.cnt);
+  $('rWho').textContent=own?'我的想家指数':'TA 的想家指数';
+  $('rScore').innerHTML='0<span>%</span>';
+  $('rMeter').style.width='0';
+  $('rSeal').innerHTML=L.s.split('').map(ch=>'<span>'+ch+'</span>').join('');
+  $('rLevel').textContent=L.n;$('rLine').textContent=L.l;
+  $('rDesc').textContent=L.d;$('rWarm').textContent=L.w;
+  $('rMiss').innerHTML=tops.map(t=>'<div class="miss" style="margin-bottom:12px"><div class="seal serif">'+TY[t].s.split('').map(c=>'<span>'+c+'</span>').join('')+'</div><div><b class="serif">'+TY[t].e+' '+TY[t].n+'</b><p>'+TY[t].d+'</p></div></div>').join('');
+  $('rBars').innerHTML=TY.map((t,i)=>'<div class="b'+(tops.includes(i)?' top':'')+'"><span>'+t.n+'</span><span class="t"><i style="width:'+(r.cnt[i]/S.length*100)+'%"></i></span><span>'+r.cnt[i]+'</span></div>').join('');
+  renderCD($('cdResult'),'，提前把想念告诉家人吧');
+  if(!cdText()){$('cdResult').textContent='把想念告诉家人吧。'; $('cdResult').classList.remove('hide')}
+  $('toParents').parentElement.parentElement.querySelector('b').textContent=own?'📮 发给爸妈，或发到家族群':'📮 你也来测测，你有多想家';
+  $('toParents').classList.toggle('hide',!own);$('poster').classList.toggle('hide',!own);
+  $('toFriends').textContent=own?'邀请朋友也测':'我也要测';
+  renderShop();
+  show('result');
+  requestAnimationFrame(()=>{setTimeout(()=>{$('rMeter').style.width=r.idx+'%'},60);countUp(r.idx)});
+}
+function countUp(n){const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100);$('rScore').innerHTML=Math.round(n*(1-Math.pow(1-p,3)))+'<span>%</span>';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+function link(it,plat){
+  const kw=encodeURIComponent(it.kw);
+  if(plat==='jd')return it.jd||'https://search.jd.com/Search?keyword='+kw;
+  if(plat==='tb')return it.tb||'https://s.taobao.com/search?q='+kw;
+  if(plat==='am')return it.am||AMAZON+'/s?k='+kw;
+}
+const PN={jd:'去京东看看',tb:'去淘宝看看',am:'去 Amazon 看看'};
+function renderShop(){
+  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));
+  const tops=topTypes(R.cnt);
+  let items=SHOP.filter(s=>tops.includes(s.t));
+  if(tops.length>1)items=tops.map(t=>SHOP.find(s=>s.t===t));
+  if(R.idx>60)items.push(SHOP.find(s=>s.t==='hi'));
+  let h=items.map(it=>{
+    const plats=region==='cn'?it.cn:['am'];
+    const btns=plats.map(p=>{
+      if(p==='tb'&&it.tbCode&&/MicroMessenger/i.test(navigator.userAgent))return '<button class="go" data-code="'+it.tbCode+'">复制淘口令</button>';
+      return '<a class="go" target="_blank" rel="nofollow sponsored noopener" href="'+link(it,p)+'">'+PN[p]+'</a>';
+    }).join('');
+    return '<div class="item"><div class="pic">'+it.e+'</div><div class="bd"><span class="k">'+(it.t==='hi'?'回家路上':TY[it.t].n)+'</span><b>'+it.n+'</b><p>'+it.p+'</p><div class="links">'+btns+'</div></div></div>';
+  }).join('');
+  const bk=tops.map(t=>BOOKS[t]).map(([n,kw])=>{const it={kw,jd:'',am:''};const p=region==='cn'?'jd':'am';return '<div class="item"><div class="pic">📖</div><div class="bd"><span class="k">带一本书回家</span><b>《'+n.replace(/（.*）/,'')+'》'+(n.match(/（.*）/)||[''])[0]+'</b><p>在路上，或在家里慢慢读。</p><div class="links"><a class="go" target="_blank" rel="nofollow sponsored noopener" href="'+link(it,p)+'">'+PN[p]+'</a></div></div></div>'}).join('');
+  const own='<div class="item"><div class="pic">🏮</div><div class="bd"><span class="k">我爱有家 · 自有周边</span><b>“'+TY[tops[0]].s+'”印章周边</b><p>冰箱贴、明信片、福字贴。</p><div class="links"><span class="go soon">即将推出</span></div></div></div>';
+  $('rShop').innerHTML=h+bk+own;
+  $('rShop').querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>copy(b.dataset.code,'淘口令已复制，打开淘宝即可查看'));
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{region=b.dataset.r;try{localStorage.setItem('jia_region',region)}catch(e){};renderShop()});
+
+function parentsText(){
+  const L=level(R.idx),t=topTypes(R.cnt).map(i=>TY[i].n).join('和'),d=daysToEve();
+  return '爸妈，我刚测了一个“你有多想家”，我的想家指数是 '+R.idx+'%（'+L.n+'），最想念的是'+t+'。'+(d>0?'离除夕还有 '+d+' 天，':'')+'想你们了！'+SITE+'#r='+R.code;
+}
+function copy(text,msg){const done=()=>toast(msg);try{navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}catch(e){fallback(text,done)}}
+function fallback(text,done){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+
+$('toParents').onclick=()=>copy(parentsText(),'已复制，粘贴到微信发给爸妈吧');
+$('toFriends').onclick=()=>{if(!$('toParents').classList.contains('hide'))copy('我的想家指数是 '+R.idx+'%，你呢？测测看，你有多想家：'+SITE,'邀请语已复制，发给朋友吧');else{location.hash='';start()}};
+$('startBtn').onclick=start;
+$('againBtn').onclick=()=>{location.hash='';start()};
+$('restartBtn').onclick=start;
+$('prevBtn').onclick=()=>{if(st.i>0){st.i--;save();renderQ()}};
+
+// 海报
+function wrapText(c,t,x,y,maxW,lh){let line='',yy=y;for(const ch of t){if(c.measureText(line+ch).width>maxW){c.fillText(line,x,yy);line=ch;yy+=lh}else line+=ch}if(line)c.fillText(line,x,yy);return yy}
+function cQR(c,text,x,y,size){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=size/(n+2);c.fillStyle='#fff';c.fillRect(x,y,size,size);c.fillStyle='#12352d';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(Math.floor(x+(k+1)*m),Math.floor(y+(r+1)*m),Math.ceil(m),Math.ceil(m))}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function lantern(c,x,y,s){c.strokeStyle='#f2c14e';c.lineWidth=3;c.beginPath();c.moveTo(x,y-s*1.1);c.lineTo(x,y-s*.75);c.stroke();c.fillStyle='#cf3b26';c.beginPath();c.ellipse(x,y,s*.8,s*.7,0,0,Math.PI*2);c.fill();c.fillStyle='#f2c14e';c.fillRect(x-s*.35,y-s*.8,s*.7,s*.14);c.fillRect(x-s*.35,y+s*.66,s*.7,s*.14);c.strokeStyle='rgba(242,193,78,.6)';c.lineWidth=2;c.beginPath();c.ellipse(x,y,s*.35,s*.7,0,0,Math.PI*2);c.stroke();c.strokeStyle='#f2c14e';c.beginPath();c.moveTo(x,y+s*.8);c.lineTo(x,y+s*1.2);c.stroke()}
+async function makePoster(){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const L=level(R.idx),tops=topTypes(R.cnt),SR='"Noto Serif SC","Songti SC","STSong",serif',SS='"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f2c25');g.addColorStop(1,'#12352d');c.fillStyle=g;c.fillRect(0,0,W,H);
+  // 月亮与星
+  c.fillStyle='rgba(242,193,78,.18)';c.beginPath();c.arc(860,250,150,0,Math.PI*2);c.fill();
+  c.fillStyle='#f2c14e';c.beginPath();c.arc(860,250,92,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(255,255,255,.5)';[[120,180],[300,110],[520,220],[700,90],[980,460],[160,420]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fill()});
+  lantern(c,150,560,48);lantern(c,930,600,40);
+  c.textAlign='left';c.fillStyle='#cfe6dc';c.font='500 34px '+SS;c.fillText('我爱有 · 测测看，你有多想家',80,120);c.fillStyle='#8fb3a6';c.font='30px '+SS;c.fillText('woai.you',80,166);
+  c.textAlign='center';c.fillStyle='#cfe6dc';c.font='500 44px '+SS;c.fillText('我的想家指数',W/2,470);
+  c.fillStyle='#f2c14e';c.font='900 300px '+SR;const sw=c.measureText(String(R.idx)).width;c.fillText(String(R.idx),W/2-40,760);c.font='900 110px '+SR;c.textAlign='left';c.fillText('%',W/2-40+sw/2+6,760);
+  c.textAlign='center';
+  // 进度条
+  rr(c,170,810,740,22,11);c.fillStyle='rgba(255,255,255,.15)';c.fill();
+  const pg=c.createLinearGradient(170,0,910,0);pg.addColorStop(0,'#f2c14e');pg.addColorStop(1,'#cf3b26');rr(c,170,810,Math.max(22,740*R.idx/100),22,11);c.fillStyle=pg;c.fill();
+  // 等级卡
+  rr(c,80,890,920,420,36);c.fillStyle='rgba(255,255,255,.07)';c.fill();
+  c.save();c.translate(220,1010);c.rotate(-.07);rr(c,-80,-80,160,160,18);c.fillStyle='#cf3b26';c.fill();c.strokeStyle='#fff';c.lineWidth=5;rr(c,-68,-68,136,136,12);c.stroke();c.fillStyle='#fff';c.font='900 54px '+SR;c.fillText(L.s[0],0,-8);c.fillText(L.s[1],0,54);c.restore();
+  c.textAlign='left';c.fillStyle='#fff';c.font='900 62px '+SR;wrapText(c,L.n,340,995,620,76);
+  c.fillStyle='#e3efe9';c.font='38px '+SS;const ly=wrapText(c,L.l,140,1140,800,56);c.fillStyle='#f2c14e';c.font='32px '+SS;wrapText(c,L.w,140,ly+66,800,48);
+  // 最想念
+  c.textAlign='center';c.fillStyle='#a9cbbe';c.font='500 38px '+SS;c.fillText('我最想念的是',W/2,1410);
+  c.fillStyle='#fff';c.font='900 72px '+SR;c.fillText(tops.map(t=>TY[t].n).join(' · '),W/2,1500);
+  const d=daysToEve();if(d>0){c.fillStyle='#f2c14e';c.font='500 40px '+SS;c.fillText('距离除夕还有 '+d+' 天',W/2,1580)}
+  // 二维码
+  rr(c,80,1640,920,220,28);c.fillStyle='#fff';c.fill();
+  cQR(c,SITE,110,1660,180);
+  c.textAlign='left';c.fillStyle='#12352d';c.font='900 46px '+SR;c.fillText('你有多想家？',330,1735);c.fillStyle='#5f6b66';c.font='34px '+SS;c.fillText('扫码测一测，3 分钟',330,1795);
+  return cv.toDataURL('image/png');
+}
+$('poster').onclick=async()=>{if(!R)return;$('pimg').removeAttribute('src');$('pmodal').classList.remove('hide');const u=await makePoster();$('pimg').src=u;$('pdl').href=u};
+$('pclose').onclick=()=>$('pmodal').classList.add('hide');
+$('pmodal').onclick=e=>{if(e.target.id==='pmodal')$('pmodal').classList.add('hide')};
+
+function route(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  const r=p.get('r')&&decode(p.get('r'));
+  if(r){let own=false;try{own=localStorage.getItem('jia_mine')===r.code}catch(e){}
+    renderResult(r,own);return}
+  show('intro');
+}
+try{const s=JSON.parse(localStorage.getItem('jia_state')||'null');if(s&&s.st){st=s.st;sOrder=s.sOrder||[]}}catch(e){}
+renderCD($('cdIntro'));
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

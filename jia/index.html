@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>测测看，你有多想家 · 我爱有家</title>
+<meta name="description" content="20 道题，3 分钟，测出你的想家指数，看看你最想念家里的什么。">
+<meta property="og:title" content="测测看，你有多想家">
+<meta property="og:description" content="20 道题，测出你的想家指数和最想念的东西。">
+<link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#0e1513);--ink:light-dark(#1b2420,#e9efeb);--mute:light-dark(#5f6b66,#9fb0a8);--card:light-dark(#fff,#16211d);--line:light-dark(#e6e0d6,#24322d);--g:#12352d;--g2:#1d5446;--red:#cf3b26;--gold:#f2c14e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+a{color:inherit}
+.hide{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header.top{background:var(--g);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 18px}
+header.top a{color:#cfe6dc;text-decoration:none;font-size:15px}
+header.top b{font-size:17px;letter-spacing:.04em}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;text-align:center}
+.btn.g{background:var(--g)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--g);color:#fff;padding:40px 0 70px;text-align:center;position:relative;overflow:hidden}
+.hero .moon{position:absolute;right:8%;top:26px;width:70px;height:70px;border-radius:50%;background:var(--gold);box-shadow:0 0 50px rgba(242,193,78,.5);opacity:.9}
+.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;font-size:26px;line-height:1.05;transform:rotate(-4deg);box-shadow:inset 0 0 0 4px var(--red),inset 0 0 0 7px #fff;flex:none}
+.hero h1{font-size:clamp(32px,8vw,52px);margin:18px 0 4px;line-height:1.25;position:relative}
+.hero .sub{color:#cfe6dc;margin:0 0 20px;font-size:18px}
+.cd{display:inline-block;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 18px;margin:0 0 20px;color:#fff;font-size:16px}
+.cd b{color:var(--gold);font-size:24px;margin:0 4px}
+.facts{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#cfe6dc;font-size:15px;margin:18px 0 0}
+.facts b{color:#fff;font-size:20px;display:block}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:-40px auto 0;position:relative}
+.c3{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.c3 b{display:block;font-size:17px;margin-bottom:4px}
+.c3 p{margin:0;color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:14px}
+#quiz{padding:24px 0 60px}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin:10px 0 18px}
+.qtext{font-size:clamp(21px,5vw,26px);font-weight:700;line-height:1.55;margin:0 0 22px;min-height:3em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;text-align:left;cursor:pointer;transition:border-color .15s}
+.opt:hover{border-color:var(--g2)}
+.opt.on{border-color:var(--red);background:light-dark(#fff1ee,#2a1714)}
+.qnav{display:flex;justify-content:space-between;margin-top:20px}
+.qnav button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;padding:8px 0}
+#result{padding-bottom:50px}
+.rhead{background:var(--g);color:#fff;padding:30px 0 40px;text-align:center;position:relative;overflow:hidden}
+.rhead small{color:#a9cbbe;font-size:15px}
+.big{font-size:clamp(76px,22vw,120px);font-weight:900;line-height:1;color:var(--gold);margin:6px 0}
+.big span{font-size:.4em}
+.meter{max-width:420px;height:12px;border-radius:8px;background:rgba(255,255,255,.15);margin:8px auto 18px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#f2c14e,#cf3b26);border-radius:8px;width:0;transition:width 1.2s ease}
+.lv{display:flex;gap:16px;align-items:center;justify-content:center;text-align:left}
+.lv h2{font-size:clamp(28px,7vw,40px);margin:0;line-height:1.25}
+.lv p{margin:2px 0 0;color:#e3efe9;font-size:17px}
+.sec{margin-top:26px}
+.sec h3{font-size:22px;margin:0 0 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel p{margin:0 0 8px}
+.warm{background:light-dark(#fff8e6,#262012);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:500}
+.miss{display:flex;gap:16px;align-items:flex-start}
+.miss .seal{width:70px;height:70px;font-size:22px}
+.miss b{font-size:22px}
+.miss p{margin:4px 0 0;color:var(--mute)}
+.mbars .b{display:grid;grid-template-columns:96px 1fr 26px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.mbars .t{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.mbars .t i{display:block;height:100%;background:var(--g2);border-radius:6px}
+.mbars .b.top .t i{background:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.share{background:light-dark(#fff3e8,#2a1d12);border-radius:18px;padding:18px}
+.share b{font-size:18px}
+.share p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.rec-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rec-top h3{margin:0}
+.seg{display:inline-flex;border-radius:999px;background:var(--line);padding:3px}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--card);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item .pic{background:linear-gradient(160deg,light-dark(#f6eee0,#22302a),light-dark(#efdcc4,#1a2621));height:110px;display:flex;align-items:center;justify-content:center;font-size:54px}
+.item .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item .k{font-size:12px;font-weight:700;color:var(--red)}
+.item b{font-size:16px}
+.item p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.item .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.item .go{border:0;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;background:var(--g);color:#fff;text-decoration:none;cursor:pointer}
+.item .go.soon{background:var(--line);color:var(--mute);cursor:default}
+.ad{font-size:12px;color:var(--mute);margin-top:10px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 18px 40px;line-height:1.8}
+#pmodal{position:fixed;inset:0;background:rgba(6,18,15,.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.pbox{max-width:420px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pbox img{width:100%;max-height:72vh;object-fit:contain;border-radius:14px;background:#12352d;min-height:200px}
+.pbox p{color:#cfe6dc;margin:0}
+.pbox .row{display:flex;gap:10px}
+.pbox .row button{background:#fff;color:#12352d;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#12352d;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:60;max-width:90vw}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/">← 我爱有</a><b class="serif">我爱有家</b></div></header>
+
+<section id="intro">
+  <div class="hero"><div class="moon" aria-hidden="true"></div><div class="wrap">
+    <div class="seal serif"><span>有</span><span>家</span></div>
+    <h1 class="serif">测测看，你有多想家</h1>
+    <p class="sub">一碗面、一句乡音、一通电话……<br>测出你的想家指数</p>
+    <div class="cd" id="cdIntro"></div><br>
+    <button class="btn" id="startBtn">开始测试</button>
+    <div class="facts"><span><b>20</b>道题</span><span><b>3</b>分钟</span><span><b>5</b>种想家等级</span></div>
+  </div></div>
+  <div class="wrap">
+    <div class="cards3">
+      <div class="c3"><b>🏮 想家指数</b><p>从 0 到 100，看看你是“自在远行人”，还是“一碗面就能红了眼”。</p></div>
+      <div class="c3"><b>🍜 最想念什么</b><p>家乡的味道、爸妈、老街、年味、童年，还是回家的那份安心？</p></div>
+      <div class="c3"><b>📮 发给爸妈</b><p>测完一键复制，发到家族群，告诉他们你有多想家。</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">本测试不收集任何个人信息，结果只保存在你的浏览器和分享链接里。测试仅供娱乐，不是心理评估。</p>
+  </div>
+</section>
+
+<section id="quiz" class="hide"><div class="wrap">
+  <div class="prog"><i id="bar"></i></div>
+  <div class="qmeta"><span id="qpart"></span><span id="qnum"></span></div>
+  <p class="qtext serif" id="qtext"></p>
+  <div class="opts" id="opts"></div>
+  <div class="qnav"><button id="prevBtn">← 上一题</button><button id="restartBtn">重新开始</button></div>
+</div></section>
+
+<section id="result" class="hide">
+  <div class="rhead"><div class="wrap">
+    <small id="rWho">我的想家指数</small>
+    <div class="big serif" id="rScore">0<span>%</span></div>
+    <div class="meter"><i id="rMeter"></i></div>
+    <div class="lv"><div class="seal serif" id="rSeal"></div><div><h2 class="serif" id="rLevel"></h2><p id="rLine"></p></div></div>
+  </div></div>
+  <div class="wrap">
+    <div class="sec"><div class="panel"><p id="rDesc"></p><div class="warm" id="rWarm"></div></div></div>
+
+    <div class="sec"><h3>你最想念的是</h3>
+      <div class="panel"><div id="rMiss"></div><div class="mbars" id="rBars" style="margin-top:14px"></div></div>
+    </div>
+
+    <div class="sec"><div class="share">
+      <b>📮 发给爸妈，或发到家族群</b>
+      <p id="cdResult"></p>
+      <div class="acts"><button class="btn" id="toParents">复制给爸妈的话</button><button class="btn g" id="poster">生成分享海报</button><button class="btn ghost" id="toFriends">邀请朋友也测</button></div>
+    </div></div>
+
+    <div class="sec">
+      <div class="rec-top"><h3>为你推荐</h3><div class="seg" role="group" aria-label="购物地区"><button data-r="cn" class="on">我在国内</button><button data-r="os">我在海外</button></div></div>
+      <div class="shop" id="rShop"></div>
+      <p class="ad">以上推荐含推广链接（广告）。通过链接购买，我们可能获得少量佣金，不影响你的价格。</p>
+    </div>
+
+    <div class="sec panel" style="text-align:center">
+      <p style="margin:0 0 4px">如果今年回不了家，或者家已经不在原来的地方，</p>
+      <p style="margin:0 0 14px">也请照顾好自己，你在的地方也值得被好好对待。</p>
+      <button class="btn ghost" id="againBtn">再测一次</button> <a class="btn ghost" href="/">看看其他测试</a>
+    </div>
+  </div>
+</section>
+
+<footer>我爱有家 · woai.you · 一个兴趣项目 · 测试结果仅供娱乐<br>本测试不收集任何个人信息</footer>
+
+<div id="pmodal" class="hide" role="dialog" aria-label="分享海报"><div class="pbox"><p>长按图片保存，或发送给朋友</p><img id="pimg" alt="分享海报"><div class="row"><a class="btn" id="pdl" download="我的想家指数.png" style="padding:10px 22px;font-size:15px">下载海报</a><button id="pclose">关闭</button></div></div></div>
+
+<script>var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});</script>
+<script>
+const SITE='https://woai.you/jia/';
+// 除夕 2027-02-05 00:00 北京时间
+const EVE=Date.UTC(2027,1,4,16,0,0), FEST_END=Date.UTC(2027,1,13,16,0,0);
+const AMAZON='https://www.amazon.de'; // 海外默认站点，可改为 amazon.com
+
+// 想家程度题：[题目, 正向1/反向-1]
+const Q=[
+['刷到家乡美食的视频，我会停下来看很久。',1],
+['在外面听到家乡话，我会忍不住多看说话的人两眼。',1],
+['我经常和家里人打电话或视频。',1],
+['在外面受了委屈，第一个想到的是家。',1],
+['我已经开始盘算今年什么时候回家了。',1],
+['一个人生活久了，我已经很少想家了。',-1],
+['家里寄来的东西，我会舍不得一下子吃完、用完。',1],
+['看到别人晒年夜饭，我会有点羡慕。',1],
+['在现在的城市，我已经有了“家”的感觉。',-1],
+['我手机里存着不少老家的照片。',1],
+['下雨或生病的时候，会特别想家。',1],
+['回家对我来说，压力比期待更多。',-1],
+['我会在网上买家乡的特产或零食。',1],
+['如果明天就能回家，我现在就想收拾行李。',1]];
+const LK=[['非常同意',2],['比较同意',1],['说不清',0],['不太同意',-1],['完全不同意',-2]];
+
+// 最想念的类型
+const TY=[
+{n:'家乡的味道',s:'乡味',e:'🍜',d:'你的想家，是从胃开始的。外面的饭再好吃，也替代不了家里那一口。'},
+{n:'爸妈和家人',s:'亲人',e:'👨‍👩‍👧',d:'你最想的是那几个人：爸妈的唠叨、家人的笑声，是你在外面最缺的东西。'},
+{n:'老家的街巷',s:'故里',e:'🏘️',d:'你想念的是那个地方：熟悉的街、老房子、楼下的小店，哪怕它已经变了样。'},
+{n:'年味和团圆',s:'年味',e:'🧧',d:'你最想念的，是一家人团团圆圆的那几天：年夜饭、春联、零点的鞭炮。'},
+{n:'童年的自己',s:'童年',e:'🪁',d:'你想念的也许不只是家，还有在家里无忧无虑的那个自己。'},
+{n:'回家的安心',s:'安心',e:'🛏️',d:'对你来说，家就是可以彻底放松的地方，回家就能睡个安稳觉。'}];
+
+// 情景题：每个选项按 TY 顺序
+const S=[
+['闭上眼睛想到“家”，最先浮现的是……',['妈妈做的那道拿手菜','爸妈在门口等你的样子','老家楼下那条熟悉的街','除夕夜一家人围着桌子','小时候在院子里疯跑的自己','自己房间里那张床']],
+['回到家的第一件事，你最想……',['去吃那家惦记了一年的老店','陪爸妈坐下来好好说说话','出门在老街上随便走走','帮忙贴春联、置办年货','翻出小时候的旧物','往床上一躺，什么都不想']],
+['哪句话最戳你？',['外面的饭再好吃，也不是那个味儿','爸妈的头发又白了一些','老房子拆了，街也变了样','长大以后，年味好像淡了','好想回到不用长大的时候','只有在家，才能睡个安稳觉']],
+['离开家时，你最想带走……',['一大包家乡特产','爸妈塞给你的东西，再多也拿着','一张老家的照片','一副家里剩下的春联','一件小时候的玩意儿','家里的那份安心，最好能打包']],
+['一个人在外，最难熬的时刻是……',['外卖吃到想哭的时候','生病时没人递一杯热水','走在陌生的街上，没人认识你','别人都回家过年了','想起小时候的无忧无虑','累了一天，回到一个人的出租屋']],
+['如果给“家”配一个声音，你会选……',['锅里滋啦作响的炒菜声','爸妈在电话那头的唠叨','老家街头的叫卖声','零点的鞭炮和春晚倒计时','小时候放学的铃声','回到家关上门那一刻的安静']]];
+
+const LV=[
+{max:20,n:'自在远行人',s:'远行',l:'家在心里，脚在远方。',d:'你已经在外面安下了心，很少被想家的情绪打扰。这不代表你不爱家，只是你把牵挂放在了心底。',w:'偶尔给家里打个电话吧，你过得好，就是他们最想听的消息。'},
+{max:40,n:'偶尔回望的候鸟',s:'候鸟',l:'大多数时候很自在，偶尔会回头望一望。',d:'你适应得不错，只在某些时刻——一道菜、一句乡音——会突然想起家。',w:'把那一刻的想念说出口，发给家人一句“想你们了”。'},
+{max:60,n:'牵着线的风筝',s:'风筝',l:'飞得再远，线的那头还是家。',d:'你在外面努力生活，但心里一直有根线连着家，逢年过节尤其明显。',w:'今年早点把回家的票买好，让线那头的人也安心。'},
+{max:80,n:'归心似箭的游子',s:'游子',l:'人在外地，心早就在回家的路上了。',d:'你对家的想念很具体：想念那口饭、那个人、那张床。你已经在数着回家的日子。',w:'离除夕不远了，再坚持一下，家里的灯一直为你亮着。'},
+{max:100,n:'一碗面就能红了眼',s:'想家',l:'一碗家乡面，就能让你红了眼眶。',d:'你的想家指数爆表了！家的一切对你来说都格外珍贵，哪怕一个声音都能勾起回忆。',w:'想家不丢人。今天就给家里打个视频，或者给自己做一顿家乡菜。'}];
+
+// 推荐商品：jd / tb / tbCode（淘口令）/ am 填推广链接；留空则跳平台搜索页
+const SHOP=[
+{id:'P01',t:0,e:'🎁',n:'家乡特产礼盒',p:'把家乡的味道寄到身边',kw:'家乡特产礼盒',cn:['jd','tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P02',t:0,e:'🍜',n:'地方速食',p:'在出租屋也能做一碗家乡面',kw:'地方特色速食面',cn:['tb','jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P03',t:1,e:'💆',n:'颈椎按摩仪',p:'过年给爸妈带一份暖心礼',kw:'颈椎按摩仪 父母礼物',cn:['jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P04',t:1,e:'📺',n:'带屏智能音箱',p:'离得远，就多看看彼此',kw:'带屏智能音箱 视频通话',cn:['jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P05',t:2,e:'🖼️',n:'照片冲印与相框',p:'把老家的样子挂在墙上',kw:'照片冲印 相框',cn:['tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P06',t:2,e:'📷',n:'拍立得',p:'给老家拍一组好照片',kw:'拍立得相机',cn:['jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P07',t:3,e:'🥜',n:'年货坚果礼盒',p:'年货一次备齐',kw:'年货坚果礼盒',cn:['jd','tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P08',t:3,e:'🧧',n:'春联福字套装',p:'在哪儿都要贴上福字',kw:'春联福字套装',cn:['tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P09',t:4,e:'🍬',n:'怀旧零食大礼包',p:'一口回到小时候',kw:'怀旧零食大礼包',cn:['tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P10',t:5,e:'🕯️',n:'香薰与暖光台灯',p:'把出租屋布置得像个家',kw:'香薰 暖光台灯',cn:['tb'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P11',t:5,e:'🛌',n:'乳胶枕与四件套',p:'睡个安稳觉',kw:'乳胶枕 四件套',cn:['jd'],jd:'',tb:'',tbCode:'',am:''},
+{id:'P12',t:'hi',e:'🧳',n:'行李箱与 U 型颈枕',p:'回家路上更舒服',kw:'行李箱',cn:['jd'],jd:'',tb:'',tbCode:'',am:''}];
+const BOOKS=[['汪曾祺谈吃的散文','汪曾祺 谈吃'],['目送','目送 龙应台'],['呐喊（收录《故乡》）','鲁迅 呐喊'],['冯骥才写年俗的散文','冯骥才 年俗'],['城南旧事','城南旧事 林海音'],['我与地坛','我与地坛 史铁生']];
+
+const $=id=>document.getElementById(id);
+let st={i:0,a:[]}; // a: 前 14 题存分数，后 6 题存类型序号
+let region='cn', R=null, sOrder=[];
+try{region=localStorage.getItem('jia_region')||'cn'}catch(e){}
+
+function daysToEve(){return Math.ceil((EVE-Date.now())/864e5)}
+function cdText(){const d=daysToEve();if(d>0)return['距离除夕还有',d,'天'];if(Date.now()<FEST_END)return['','新春快乐',''];return null}
+function renderCD(el,suffix){const c=cdText();if(!c){el.classList.add('hide');return}el.innerHTML=c[1]==='新春快乐'?'🧨 新春快乐，回家了吗？':c[0]+'<b>'+c[1]+'</b>'+c[2]+(suffix||'')}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){['intro','quiz','result'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+function save(){try{localStorage.setItem('jia_state',JSON.stringify({st,sOrder}))}catch(e){}}
+
+function start(){st={i:0,a:[]};sOrder=S.map(s=>shuffle([0,1,2,3,4,5]));save();show('quiz');renderQ()}
+function renderQ(){
+  const i=st.i,N=Q.length+S.length;
+  $('bar').style.width=(i/N*100)+'%';
+  $('qnum').textContent=(i+1)+' / '+N;
+  const o=$('opts');o.innerHTML='';
+  if(i<Q.length){
+    $('qpart').textContent='第一部分 · 你有多想家';
+    $('qtext').textContent=Q[i][0];
+    LK.forEach(([t,v])=>{const b=document.createElement('button');b.className='opt'+(st.a[i]===v?' on':'');b.textContent=t;b.onclick=()=>pick(v);o.appendChild(b)});
+  }else{
+    const k=i-Q.length;
+    $('qpart').textContent='第二部分 · 你最想念什么';
+    $('qtext').textContent=S[k][0];
+    sOrder[k].forEach(t=>{const b=document.createElement('button');b.className='opt'+(st.a[i]===t?' on':'');b.textContent=S[k][1][t];b.onclick=()=>pick(t);o.appendChild(b)});
+  }
+  $('prevBtn').style.visibility=i?'visible':'hidden';
+}
+function pick(v){st.a[st.i]=v;st.i++;save();if(st.i>=Q.length+S.length)finish();else renderQ()}
+function finish(){
+  let sum=0;Q.forEach((q,i)=>sum+=st.a[i]*q[1]);
+  const idx=Math.round((sum+28)/56*100);
+  const cnt=[0,0,0,0,0,0];for(let k=0;k<S.length;k++)cnt[st.a[Q.length+k]]++;
+  const code=encode(idx,cnt);try{localStorage.setItem('jia_mine',code)}catch(e){}
+  st={i:0,a:[]};save();location.hash='r='+code;
+}
+// 编码：两位指数(00-99, 100记为 A0)+ 6 个类型计数(0-6)
+function encode(idx,cnt){return (idx>=100?'A0':String(idx).padStart(2,'0'))+cnt.join('')}
+function decode(c){
+  if(!/^(\d\d|A0)[0-6]{6}$/.test(c))return null;
+  const idx=c.slice(0,2)==='A0'?100:+c.slice(0,2);
+  const cnt=c.slice(2).split('').map(Number);
+  if(cnt.reduce((a,b)=>a+b,0)!==S.length)return null;
+  return{idx,cnt,code:c};
+}
+function topTypes(cnt){const m=Math.max(...cnt);return cnt.map((v,i)=>[v,i]).filter(x=>x[0]===m).map(x=>x[1]).slice(0,2)}
+function level(idx){return LV.find(l=>idx<=l.max)}
+
+function renderResult(r,own){
+  R=r;const L=level(r.idx),tops=topTypes(r.cnt);
+  $('rWho').textContent=own?'我的想家指数':'TA 的想家指数';
+  $('rScore').innerHTML='0<span>%</span>';
+  $('rMeter').style.width='0';
+  $('rSeal').innerHTML=L.s.split('').map(ch=>'<span>'+ch+'</span>').join('');
+  $('rLevel').textContent=L.n;$('rLine').textContent=L.l;
+  $('rDesc').textContent=L.d;$('rWarm').textContent=L.w;
+  $('rMiss').innerHTML=tops.map(t=>'<div class="miss" style="margin-bottom:12px"><div class="seal serif">'+TY[t].s.split('').map(c=>'<span>'+c+'</span>').join('')+'</div><div><b class="serif">'+TY[t].e+' '+TY[t].n+'</b><p>'+TY[t].d+'</p></div></div>').join('');
+  $('rBars').innerHTML=TY.map((t,i)=>'<div class="b'+(tops.includes(i)?' top':'')+'"><span>'+t.n+'</span><span class="t"><i style="width:'+(r.cnt[i]/S.length*100)+'%"></i></span><span>'+r.cnt[i]+'</span></div>').join('');
+  renderCD($('cdResult'),'，提前把想念告诉家人吧');
+  if(!cdText()){$('cdResult').textContent='把想念告诉家人吧。'; $('cdResult').classList.remove('hide')}
+  $('toParents').parentElement.parentElement.querySelector('b').textContent=own?'📮 发给爸妈，或发到家族群':'📮 你也来测测，你有多想家';
+  $('toParents').classList.toggle('hide',!own);$('poster').classList.toggle('hide',!own);
+  $('toFriends').textContent=own?'邀请朋友也测':'我也要测';
+  renderShop();
+  show('result');
+  requestAnimationFrame(()=>{setTimeout(()=>{$('rMeter').style.width=r.idx+'%'},60);countUp(r.idx)});
+}
+function countUp(n){const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100);$('rScore').innerHTML=Math.round(n*(1-Math.pow(1-p,3)))+'<span>%</span>';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+function link(it,plat){
+  const kw=encodeURIComponent(it.kw);
+  if(plat==='jd')return it.jd||'https://search.jd.com/Search?keyword='+kw;
+  if(plat==='tb')return it.tb||'https://s.taobao.com/search?q='+kw;
+  if(plat==='am')return it.am||AMAZON+'/s?k='+kw;
+}
+const PN={jd:'去京东看看',tb:'去淘宝看看',am:'去 Amazon 看看'};
+function renderShop(){
+  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));
+  const tops=topTypes(R.cnt);
+  let items=SHOP.filter(s=>tops.includes(s.t));
+  if(tops.length>1)items=tops.map(t=>SHOP.find(s=>s.t===t));
+  if(R.idx>60)items.push(SHOP.find(s=>s.t==='hi'));
+  let h=items.map(it=>{
+    const plats=region==='cn'?it.cn:['am'];
+    const btns=plats.map(p=>{
+      if(p==='tb'&&it.tbCode&&/MicroMessenger/i.test(navigator.userAgent))return '<button class="go" data-code="'+it.tbCode+'">复制淘口令</button>';
+      return '<a class="go" target="_blank" rel="nofollow sponsored noopener" href="'+link(it,p)+'">'+PN[p]+'</a>';
+    }).join('');
+    return '<div class="item"><div class="pic">'+it.e+'</div><div class="bd"><span class="k">'+(it.t==='hi'?'回家路上':TY[it.t].n)+'</span><b>'+it.n+'</b><p>'+it.p+'</p><div class="links">'+btns+'</div></div></div>';
+  }).join('');
+  const bk=tops.map(t=>BOOKS[t]).map(([n,kw])=>{const it={kw,jd:'',am:''};const p=region==='cn'?'jd':'am';return '<div class="item"><div class="pic">📖</div><div class="bd"><span class="k">带一本书回家</span><b>《'+n.replace(/（.*）/,'')+'》'+(n.match(/（.*）/)||[''])[0]+'</b><p>在路上，或在家里慢慢读。</p><div class="links"><a class="go" target="_blank" rel="nofollow sponsored noopener" href="'+link(it,p)+'">'+PN[p]+'</a></div></div></div>'}).join('');
+  const own='<div class="item"><div class="pic">🏮</div><div class="bd"><span class="k">我爱有家 · 自有周边</span><b>“'+TY[tops[0]].s+'”印章周边</b><p>冰箱贴、明信片、福字贴。</p><div class="links"><span class="go soon">即将推出</span></div></div></div>';
+  $('rShop').innerHTML=h+bk+own;
+  $('rShop').querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>copy(b.dataset.code,'淘口令已复制，打开淘宝即可查看'));
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{region=b.dataset.r;try{localStorage.setItem('jia_region',region)}catch(e){};renderShop()});
+
+function parentsText(){
+  const L=level(R.idx),t=topTypes(R.cnt).map(i=>TY[i].n).join('和'),d=daysToEve();
+  return '爸妈，我刚测了一个“你有多想家”，我的想家指数是 '+R.idx+'%（'+L.n+'），最想念的是'+t+'。'+(d>0?'离除夕还有 '+d+' 天，':'')+'想你们了！'+SITE+'#r='+R.code;
+}
+function copy(text,msg){const done=()=>toast(msg);try{navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}catch(e){fallback(text,done)}}
+function fallback(text,done){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+
+$('toParents').onclick=()=>copy(parentsText(),'已复制，粘贴到微信发给爸妈吧');
+$('toFriends').onclick=()=>{if(!$('toParents').classList.contains('hide'))copy('我的想家指数是 '+R.idx+'%，你呢？测测看，你有多想家：'+SITE,'邀请语已复制，发给朋友吧');else{location.hash='';start()}};
+$('startBtn').onclick=start;
+$('againBtn').onclick=()=>{location.hash='';start()};
+$('restartBtn').onclick=start;
+$('prevBtn').onclick=()=>{if(st.i>0){st.i--;save();renderQ()}};
+
+// 海报
+function wrapText(c,t,x,y,maxW,lh){let line='',yy=y;for(const ch of t){if(c.measureText(line+ch).width>maxW){c.fillText(line,x,yy);line=ch;yy+=lh}else line+=ch}if(line)c.fillText(line,x,yy);return yy}
+function cQR(c,text,x,y,size){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=size/(n+2);c.fillStyle='#fff';c.fillRect(x,y,size,size);c.fillStyle='#12352d';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(Math.floor(x+(k+1)*m),Math.floor(y+(r+1)*m),Math.ceil(m),Math.ceil(m))}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function lantern(c,x,y,s){c.strokeStyle='#f2c14e';c.lineWidth=3;c.beginPath();c.moveTo(x,y-s*1.1);c.lineTo(x,y-s*.75);c.stroke();c.fillStyle='#cf3b26';c.beginPath();c.ellipse(x,y,s*.8,s*.7,0,0,Math.PI*2);c.fill();c.fillStyle='#f2c14e';c.fillRect(x-s*.35,y-s*.8,s*.7,s*.14);c.fillRect(x-s*.35,y+s*.66,s*.7,s*.14);c.strokeStyle='rgba(242,193,78,.6)';c.lineWidth=2;c.beginPath();c.ellipse(x,y,s*.35,s*.7,0,0,Math.PI*2);c.stroke();c.strokeStyle='#f2c14e';c.beginPath();c.moveTo(x,y+s*.8);c.lineTo(x,y+s*1.2);c.stroke()}
+async function makePoster(){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const L=level(R.idx),tops=topTypes(R.cnt),SR='"Noto Serif SC","Songti SC","STSong",serif',SS='"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f2c25');g.addColorStop(1,'#12352d');c.fillStyle=g;c.fillRect(0,0,W,H);
+  // 月亮与星
+  c.fillStyle='rgba(242,193,78,.18)';c.beginPath();c.arc(860,250,150,0,Math.PI*2);c.fill();
+  c.fillStyle='#f2c14e';c.beginPath();c.arc(860,250,92,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(255,255,255,.5)';[[120,180],[300,110],[520,220],[700,90],[980,460],[160,420]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fill()});
+  lantern(c,150,560,48);lantern(c,930,600,40);
+  c.textAlign='left';c.fillStyle='#cfe6dc';c.font='500 34px '+SS;c.fillText('我爱有 · 测测看，你有多想家',80,120);c.fillStyle='#8fb3a6';c.font='30px '+SS;c.fillText('woai.you',80,166);
+  c.textAlign='center';c.fillStyle='#cfe6dc';c.font='500 44px '+SS;c.fillText('我的想家指数',W/2,470);
+  c.fillStyle='#f2c14e';c.font='900 300px '+SR;const sw=c.measureText(String(R.idx)).width;c.fillText(String(R.idx),W/2-40,760);c.font='900 110px '+SR;c.textAlign='left';c.fillText('%',W/2-40+sw/2+6,760);
+  c.textAlign='center';
+  // 进度条
+  rr(c,170,810,740,22,11);c.fillStyle='rgba(255,255,255,.15)';c.fill();
+  const pg=c.createLinearGradient(170,0,910,0);pg.addColorStop(0,'#f2c14e');pg.addColorStop(1,'#cf3b26');rr(c,170,810,Math.max(22,740*R.idx/100),22,11);c.fillStyle=pg;c.fill();
+  // 等级卡
+  rr(c,80,890,920,420,36);c.fillStyle='rgba(255,255,255,.07)';c.fill();
+  c.save();c.translate(220,1010);c.rotate(-.07);rr(c,-80,-80,160,160,18);c.fillStyle='#cf3b26';c.fill();c.strokeStyle='#fff';c.lineWidth=5;rr(c,-68,-68,136,136,12);c.stroke();c.fillStyle='#fff';c.font='900 54px '+SR;c.fillText(L.s[0],0,-8);c.fillText(L.s[1],0,54);c.restore();
+  c.textAlign='left';c.fillStyle='#fff';c.font='900 62px '+SR;wrapText(c,L.n,340,995,620,76);
+  c.fillStyle='#e3efe9';c.font='38px '+SS;const ly=wrapText(c,L.l,140,1140,800,56);c.fillStyle='#f2c14e';c.font='32px '+SS;wrapText(c,L.w,140,ly+66,800,48);
+  // 最想念
+  c.textAlign='center';c.fillStyle='#a9cbbe';c.font='500 38px '+SS;c.fillText('我最想念的是',W/2,1410);
+  c.fillStyle='#fff';c.font='900 72px '+SR;c.fillText(tops.map(t=>TY[t].n).join(' · '),W/2,1500);
+  const d=daysToEve();if(d>0){c.fillStyle='#f2c14e';c.font='500 40px '+SS;c.fillText('距离除夕还有 '+d+' 天',W/2,1580)}
+  // 二维码
+  rr(c,80,1640,920,220,28);c.fillStyle='#fff';c.fill();
+  cQR(c,SITE,110,1660,180);
+  c.textAlign='left';c.fillStyle='#12352d';c.font='900 46px '+SR;c.fillText('你有多想家？',330,1735);c.fillStyle='#5f6b66';c.font='34px '+SS;c.fillText('扫码测一测，3 分钟',330,1795);
+  return cv.toDataURL('image/png');
+}
+$('poster').onclick=async()=>{if(!R)return;$('pimg').removeAttribute('src');$('pmodal').classList.remove('hide');const u=await makePoster();$('pimg').src=u;$('pdl').href=u};
+$('pclose').onclick=()=>$('pmodal').classList.add('hide');
+$('pmodal').onclick=e=>{if(e.target.id==='pmodal')$('pmodal').classList.add('hide')};
+
+function route(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  const r=p.get('r')&&decode(p.get('r'));
+  if(r){let own=false;try{own=localStorage.getItem('jia_mine')===r.code}catch(e){}
+    renderResult(r,own);return}
+  show('intro');
+}
+try{const s=JSON.parse(localStorage.getItem('jia_state')||'null');if(s&&s.st){st=s.st;sOrder=s.sOrder||[]}}catch(e){}
+renderCD($('cdIntro'));
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
