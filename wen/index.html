@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>您为什么去dm买东西？ · 我爱有</title>
+<meta name="description" content="7 道题，约 3 分钟，不记名。">
+<meta property="og:title" content="您为什么去dm买东西？">
+<meta property="og:description" content="7 道题，约 3 分钟，不记名。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#0e1513);--ink:light-dark(#1b2420,#e9efeb);--mute:light-dark(#5f6b66,#9fb0a8);--card:light-dark(#fff,#16211d);--line:light-dark(#e6e0d6,#2b3b35);--g:#12352d;--g2:light-dark(#1d5446,#5aa58f);--red:#cf3b26;--err:light-dark(#b32f1c,#ff9a87);--gold:#f2c14e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.65;-webkit-text-size-adjust:100%}
+.serif{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+header{background:var(--g);color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+header a{color:#cfe6dc;text-decoration:none;font-size:15px}
+main.wrap{padding:28px 18px 50px}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.25;margin:10px 0 14px}
+h2{font-size:23px;line-height:1.4;margin:6px 0 6px}
+h2:focus,h1:focus{outline:none}
+.mute{color:var(--mute)}
+.btn{border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .2s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 16px;margin:10px 0;font:inherit;font-size:17px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--red);font-weight:700}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.left{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;font-weight:700;font-size:18px;border-bottom:1px solid var(--line)}
+.left.over{color:var(--err)}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.step{display:flex;gap:4px;align-items:center}
+.step button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.step input{width:54px;height:44px;text-align:center;font:inherit;font-weight:700;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.code{word-break:break-all;background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:14px 0;user-select:all}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.b{display:grid;grid-template-columns:84px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.b .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.b .t i{display:block;height:100%;background:var(--g2)}
+.b span:last-child{text-align:right}
+textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card);color:var(--ink)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;max-width:90vw;box-shadow:0 0 0 1px #ffffff40}
+#toast:empty{display:none}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 18px 36px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">← 我爱有</a><b class="serif">我爱有问</b></div></header>
+<main class="wrap" id="app"></main>
+<footer>我爱有 woai.you · 本调查与 dm 公司无关</footer>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+// 标签必须和表格"回答录入"页的下拉选项一致（s = 表格里的写法）
+const FREQ=[['没去过'],['1到2次'],['每月1到3次'],['几乎每周']];
+const BUY=[['护肤彩妆'],['洗发沐浴'],['家庭清洁'],['食品'],['母婴'],['保健'],['其他']];
+const FACT=[['价格合适','价格'],['商品种类合适，容易找到我要的那一类','分类选品'],['产品好用，质量可靠','功能品质'],['包装好看，也容易看懂','包装'],['离得近，买着方便','位置便利'],['店里陈列清楚，逛着舒服','陈列体验'],['产品本身的样子、颜色或质感好','外形'],['信任dm，店员和售后好','信任服务']];
+const PAY=[['一分都不多付'],['0.20欧'],['0.50欧'],['1欧'],['1欧以上']];
+const FIND=[['看货架标牌','货架标牌'],['认包装的颜色和样子','包装样子'],['认品牌名','品牌名'],['问店员'],['用手机查','手机查'],['凭习惯走到老地方','凭习惯']];
+const IMP=[['没有买'],['包装吸引我','包装'],['价格便宜','价格'],['陈列位置显眼','陈列'],['想试新品','试新品'],['别人推荐']];
+const AGE=[['18到24岁'],['25到34岁'],['35到49岁'],['50到64岁'],['65岁以上']];
+const lab=o=>o[1]||o[0];
+const QS=[
+ {k:'f',t:'过去3个月，您去dm买过几次东西？',o:FREQ},
+ {k:'b',t:'您最近一次主要买了什么？',o:BUY},
+ {k:'s',t:'您为什么选择dm？请把100分分给下面8个原因。'},
+ {k:'p',t:'两瓶沐浴露，容量和成分完全一样。A的包装您更喜欢，B的包装普通。A最多比B贵多少，您还会买A？',o:PAY},
+ {k:'w',t:'在dm，您通常怎么找到想要的产品？',o:FIND,max:2},
+ {k:'i',t:'上次在dm买了原本没打算买的东西，最主要是因为什么？',o:IMP},
+ {k:'a',t:'您的年龄？',o:AGE}];
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+let A,at,order;
+function reset(){A={s:Array(8).fill(0),w:[]};at=0;order=[0,1,2,3,4,5,6,7];for(let i=7;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function put(h){app.innerHTML=h;scrollTo(0,0);const f=app.querySelector('h1,h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
+
+/* 回答码：DM + 频率 购买 + 8×2位分数 + 溢价 + 找法2位 + 计划外 + 年龄 + 随机3位 + 校验1位 */
+const b36=(n,w)=>n.toString(36).padStart(w,'0');
+const chk=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))%36,7).toString(36);
+function enc(a){const r=b36(crypto.getRandomValues(new Uint16Array(1))[0]%46656,3);
+ const s=''+a.f+a.b+a.s.map(x=>b36(x,2)).join('')+a.p+b36(a.w.reduce((m,x)=>m|1<<x,0),2)+a.i+a.a+r;return ('DM'+s+chk(s)).toUpperCase()}
+function dec(c){const s=c.slice(2,-1).toLowerCase();if(chk(s)!==c.slice(-1).toLowerCase())return null;
+ const m=parseInt(s.slice(19,21),36),a={f:+s[0],b:+s[1],s:[...Array(8)].map((_,i)=>parseInt(s.substr(2+i*2,2),36)),p:+s[18],w:FIND.map((_,i)=>i).filter(i=>m>>i&1),i:+s[21],a:+s[22]};
+ return FREQ[a.f]&&a.f>0&&BUY[a.b]&&PAY[a.p]&&IMP[a.i]&&AGE[a.a]&&a.w.length>0&&a.w.length<3&&sum(a.s)===100?a:null}
+
+function home(){reset();put(`<h1 class="serif">您为什么去dm买东西？</h1>
+<p>7道题，大约3分钟。答案没有对错。</p>
+<p class="mute">不记名，请不要填写姓名或联系方式。回答不会自动上传：填完后会得到一串回答码，由您自己决定是否发给邀请您的人。</p>
+<p style="margin-top:26px"><button class="btn" id="go">我已满18岁，开始</button></p>`);$('go').onclick=ask}
+
+function ask(){const q=QS[at],head=`<div class="bar"><i style="width:${(at+1)/QS.length*100}%"></i></div><span class="mute">第 ${at+1} 题，共 ${QS.length} 题</span><h2>${q.t}</h2>`,
+ nav=`<div class="nav"><button class="btn ghost" id="bk">上一题</button><button class="btn" id="nx">${at===QS.length-1?'完成':'下一题'}</button></div>`;
+ if(q.k==='s'){put(head+`<p class="mute">越重要，分数越高；不重要就留0。</p><div class="left" id="lf" aria-live="polite"></div>`+order.map(i=>`<div class="row"><label for="n${i}">${FACT[i][0]}</label><div class="step"><button data-i="${i}" data-d="-5" aria-label="${lab(FACT[i])}减5分">−</button><input id="n${i}" inputmode="numeric" maxlength="3" value="${A.s[i]}"><button data-i="${i}" data-d="5" aria-label="${lab(FACT[i])}加5分">+</button></div></div>`).join('')+nav);
+  const up=()=>{const l=100-sum(A.s);$('lf').textContent=l>0?`还剩 ${l} 分`:l<0?`多了 ${-l} 分，请减掉`:'正好100分，可以继续';$('lf').classList.toggle('over',l<0);$('nx').disabled=l!==0};
+  app.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;let d=+b.dataset.d;if(d>0)d=Math.min(d,Math.max(0,100-sum(A.s)));A.s[i]=Math.max(0,A.s[i]+d);$('n'+i).value=A.s[i];up()});
+  app.querySelectorAll('.step input').forEach(n=>{const i=+n.id.slice(1);n.onfocus=()=>n.select();n.oninput=()=>{A.s[i]=Math.min(100,parseInt(n.value.replace(/\D/g,''),10)||0);up()};n.onblur=()=>n.value=A.s[i]});up();
+ }else{const m=q.max;put(head+(m?`<p class="mute">最多选${m}项</p>`:'')+q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')+nav);
+  const up=()=>{app.querySelectorAll('.opt').forEach((b,i)=>b.setAttribute('aria-pressed',m?A[q.k].includes(i):A[q.k]===i));$('nx').disabled=m?!A[q.k].length:A[q.k]===undefined};
+  app.querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{if(m){const a=A[q.k],p=a.indexOf(i);if(p>=0)a.splice(p,1);else if(a.length<m)a.push(i);else toast(`最多选${m}项，请先取消一项`)}else A[q.k]=i;up()});up()}
+ $('bk').onclick=()=>{if(at){at--;ask()}else home()};
+ $('nx').onclick=()=>{if(q.k==='f'&&A.f===0)return none();if(at<QS.length-1){at++;ask()}else done()}}
+
+function none(){put(`<h2>谢谢您！</h2><p>这份问卷只问最近去过dm的顾客，到这里就结束了，不需要发送任何内容。</p><p><button class="btn ghost" id="bk">返回修改</button></p>`);$('bk').onclick=ask}
+const bars=v=>v.map((x,i)=>[lab(FACT[i]),x]).sort((a,b)=>b[1]-a[1]).map(([n,x])=>`<div class="b"><span>${n}</span><div class="t"><i style="width:${x}%"></i></div><span>${Math.round(x)}%</span></div>`).join('');
+function done(){const c=enc(A),msg='我填完了dm问卷，回答码：'+c;put(`<h2>还差最后一步：把回答码发出去</h2><p>请复制下面的回答码，发给邀请您的人。不发送，您的回答就不会被计入。</p><div class="code">${c}</div>
+<div class="acts"><button class="btn" id="cp">复制回答码</button>${navigator.share?'<button class="btn ghost" id="sh">直接分享</button>':''}</div>
+<p class="mute">回答码里有您的选择和年龄段，没有姓名，也没有联系方式。</p>
+<h2 style="margin-top:30px">您去dm的理由</h2>${bars(A.s)}`);
+ $('cp').onclick=()=>copy(msg,'已复制，请粘贴发送');if($('sh'))$('sh').onclick=()=>navigator.share({text:msg}).catch(()=>{})}
+
+/* 汇总页 #hz：只在本机计算，不保存 */
+function admin(){put(`<h1 class="serif">问卷汇总</h1><p>把收到的回答码粘贴到这里。可以连同聊天文字一起粘贴，会自动识别，重复的只算一次。</p>
+<label for="tx" class="mute">回答码</label><textarea id="tx" spellcheck="false"></textarea><p class="mute">只在这台设备上计算，关闭页面就会清空，请自己保存好原始回答码。</p><div id="out"></div>`);
+ $('tx').oninput=()=>{const raw=$('tx').value.toUpperCase().match(/DM[0-9A-Z]{27}(?![0-9A-Z])/g)||[],u=[...new Set(raw)],ok=u.map(dec).filter(Boolean);
+  if(!u.length){$('out').innerHTML='';return}
+  const Y=ok.filter(a=>a.a<2),av=(L,i)=>L.length?Math.round(sum(L.map(a=>a.s[i]))/L.length)+'%':'–',pc=f=>ok.length?Math.round(ok.filter(f).length/ok.length*100)+'%':'–';
+  $('out').innerHTML=`<h2>有效 ${ok.length} 份${u.length>ok.length?`，无法识别 ${u.length-ok.length} 份`:''}</h2>${ok.length<30?'<p class="mute">少于30份，先只看问卷好不好填，不要下结论。</p>':''}
+<div class="tbl"><table><tr><th>因素</th><th>全部（${ok.length}）</th><th>35岁以下（${Y.length}）</th></tr>${FACT.map((f,i)=>`<tr><td>${lab(f)}</td><td>${av(ok,i)}</td><td>${av(Y,i)}</td></tr>`).join('')}</table></div>
+<div class="tbl"><table><tr><th>包装的作用</th><th>占比</th></tr><tr><td>愿意为好包装多付钱</td><td>${pc(a=>a.p>0)}</td></tr><tr><td>靠包装样子找产品</td><td>${pc(a=>a.w.includes(1))}</td></tr><tr><td>因包装而计划外购买</td><td>${pc(a=>a.i===1)}</td></tr></table></div>
+<h2 style="margin-top:26px">放进表格</h2><p>在"回答录入"页分两次粘贴：第一段粘到 B5，第二段粘到 N5。</p><div class="acts"><button class="btn" id="c1" ${ok.length?'':'disabled'}>复制第一段</button><button class="btn" id="c2" ${ok.length?'':'disabled'}>复制第二段</button></div>`;
+  $('c1').onclick=()=>copy(ok.map(a=>[lab(FREQ[a.f]),lab(BUY[a.b]),...a.s].join('\t')).join('\n'),'第一段已复制，粘到 B5');
+  $('c2').onclick=()=>copy(ok.map(a=>[lab(PAY[a.p]),a.w.map(i=>lab(FIND[i])).join(', '),lab(IMP[a.i]),lab(AGE[a.a])].join('\t')).join('\n'),'第二段已复制，粘到 N5')}}
+
+let tt;function toast(m){$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)}
+function copy(t,m){const old=()=>{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?m:'复制失败，请长按回答码手动复制')};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast(m),old);else old()}
+const route=()=>location.hash==='#hz'?admin():home();addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

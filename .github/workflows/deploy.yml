@@ -29,6 +29,7 @@ jobs:
           cp -r sixiang _site/
           mkdir -p _site/yuan && cp yuan/index.html _site/yuan/
           mkdir -p _site/jia && cp jia/index.html _site/jia/
+          mkdir -p _site/wen && cp wen/index.html _site/wen/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site
